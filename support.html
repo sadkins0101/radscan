@@ -55,6 +55,14 @@ Settings › Privacy &amp; Security › Local Network.</li>
 <li>Or add it by address: Settings › Scanners › Add Scanner. The scanner shows its address under Menu › Settings ›
 LAN Settings.</li>
 </ul>
+<p>The whole checklist, from guest networks to VPNs: <a href="sds200-network.html?ios">Connecting Your SDS200 to Your
+Network</a>.</p>
+
+<h2>The SDS200's map, FTP and CHIRP files</h2>
+<p>On an SDS200, the map needs the scanner's FTP server: it's where RadScan reads where your sites and departments
+are. It shows what's in your favorites lists, not the full database, so a scanner with no favorites lists has an
+empty map. Ham repeaters come in from CHIRP files, such as RepeaterBook's. <a href="sds200-map.html?ios">The Map, FTP and
+CHIRP Files</a> guide has the steps for both.</p>
 
 <h2>Connecting an Icom radio</h2>
 <ul>
@@ -72,13 +80,29 @@ Radio Settings › Put Back as Found does it right away.</li>
 under the star.</li>
 </ul>
 
-<h2>No audio, or "Can't get the scanner's audio"</h2>
-<p>The SDS200 supports only one audio connection at a time. That's a limit of the scanner, not RadScan. If another
-phone, tablet or computer is listening, RadScan waits its turn and starts the audio as soon as it's free. If the
-other device has RadScan too, Listen says which one and offers to take over its audio.</p>
-<p>If nothing else is listening, the scanner's audio server may be stuck. RadScan can restart the scanner to clear it
-(Settings › Audio › Reboot scanner if audio gets stuck), or you can restart it on the scanner itself. The Connection
-Test tells you whether another device has the audio.</p>
+<h2>No audio? The scanner plays to one listener at a time</h2>
+<p>The SDS200's audio server has room for exactly one listener. That's built into the scanner, not RadScan: a second
+listener is kept waiting in line, and a third is turned away. Anything that listens counts: another phone or tablet
+with RadScan, ProScan or Siren on a computer, even a browser.</p>
+<ul>
+<li><strong>RadScan waits its turn.</strong> While something else has the audio, Listen says so, and the sound starts
+here the moment it's free. Keep RadScan open while it waits: quitting it while it's in line can leave the scanner's
+audio stuck until the scanner restarts.</li>
+<li><strong>Another RadScan? Take over.</strong> If the other device runs RadScan on your network, Listen names it and
+offers <strong>Take Over</strong>. The audio moves here in a couple of seconds and stops there. To keep a device from
+being taken over, turn off Settings › Other Devices › Let other devices take over.</li>
+<li><strong>Control is shared.</strong> Several devices can control the scanner at once. It sends its live display to
+one at a time, though, so with two connected, one display can stall for a few seconds.</li>
+</ul>
+<h3>Nothing else is listening, and still no audio?</h3>
+<p>The scanner's audio server can jam on its own while the rest of the scanner carries on, usually after a connection
+that ended badly (an app quit mid-stream, say). Only a restart clears it. With <strong>Settings › Audio › Reboot
+scanner if audio gets stuck</strong> on (it is, unless you've changed it), RadScan restarts the scanner for you when
+it can tell the stuck connection was its own. That takes about 40 seconds, then scanning carries on. Otherwise, tap
+<strong>Reboot Scanner…</strong> on the Listen card, or restart the scanner itself.</p>
+<p>Not sure which it is? The <strong>Connection Test</strong> says whether another device has the audio, or whether
+your network is keeping it from reaching you (see <a href="sds200-network.html?ios#trouble">Connecting Your SDS200 to
+Your Network</a>).</p>
 
 <h2>RadScan on a Mac</h2>
 <ul>

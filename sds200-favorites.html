@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favorites, Scan Profiles and Channel Packs: RadScan with the SDS200</title>
+<meta name="description" content="Choosing what a Uniden SDS200 scans from RadScan: favorites lists as switches, scan profiles that change everything in one tap, and channel packs that add whole sets of channels.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
+</head>
+<body>
+<main>
+<h1>Favorites, Scan Profiles and Channel Packs</h1>
+<p class="muted">The SDS200 knows thousands of systems, and decides what to scan through favorites lists, quick keys,
+service types and a menu tree that rewards patience. RadScan puts it all on one screen of switches, adds scan
+profiles to change everything in one tap, and channel packs to add whole sets of channels without typing a single
+frequency.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<ol>
+<li><a href="#structure">How the SDS200 organizes things</a></li>
+<li><a href="#favorites">The Favorites screen</a></li>
+<li><a href="#profiles">Scan profiles: everything at once</a></li>
+<li><a href="#packs">Channel packs: whole sets in one go</a></li>
+<li><a href="#saved">Saved Frequencies</a></li>
+<li><a href="#service-types">Service types, the quiet filter</a></li>
+<li><a href="#sentinel">Using Sentinel too</a></li>
+</ol>
+</nav>
+
+<h2 id="structure">How the SDS200 organizes things</h2>
+<p>Everything you've chosen to scan lives in <strong>favorites lists</strong>, up to 256 of them. Each holds
+<strong>systems</strong>, which hold <strong>departments</strong> (and, on trunked systems, <strong>sites</strong>),
+which hold the <strong>channels</strong> or <strong>talkgroups</strong> you actually hear.</p>
+<p>Whether something is scanned then depends on a stack of switches:</p>
+<ul>
+<li><strong>The list is on.</strong> Lists can have a <strong>quick key</strong> (00 to 99, like the bank keys on
+older scanners) that turns them on and off instantly. A list without one is switched in the scanner's Select Lists
+to Monitor menu.</li>
+<li><strong>Its service type is on.</strong> Every channel has one of 39 (Law Dispatch, Aircraft, Railroad, Ham…), and
+the scanner skips channels whose type is off. <a href="#service-types">More below.</a></li>
+<li><strong>It's in range,</strong> for lists that use Location Control. That's a guide of its own: <a
+href="sds200-location.html?ios" data-android="sds200-location.html?android">location and range</a>.</li>
+<li><strong>It isn't avoided.</strong></li>
+</ul>
+<p>If that sounds like a lot of switches, it is. That's what the rest of this guide is for.</p>
+
+<h2 id="favorites">The Favorites screen</h2>
+<p>Tap the star (☆) on the Scanner tab. You'll find your scan profiles at the top, then your
+<strong>Favorites Lists</strong>, then <strong>Add to the Scanner</strong> (channel packs, ham repeaters and saved
+frequencies).</p>
+<ul>
+<li><strong>Each list has a switch</strong> that sets whether the scanner scans it, with its quick key shown beside
+it (or "No quick key"). A list with a quick key switches instantly. Without one, the scanner reloads the list, which
+takes a second or two.</li>
+<li><strong>Tap a list</strong> to go down through its systems, departments and channels, with a search at each
+level. The channel the scanner is on is marked <strong>Scanner is here</strong>, or <strong>Held here</strong>.</li>
+<li><strong>Pull down</strong> to read the lists again from the scanner.</li>
+</ul>
+<div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
+<ul>
+<li><strong>Swipe right</strong> on a system, department or channel to <strong>Hold</strong> on it.</li>
+<li><strong>Swipe left</strong> to <strong>Edit</strong> a channel or talkgroup, <strong>Skip</strong> it (avoid it
+until the scanner restarts) or <strong>Unavoid</strong> it.</li>
+<li><strong>Touch and hold</strong> for everything: Edit Channel…, Hold Here, Avoid Until Restart, Avoid
+Permanently, Unavoid.</li>
+<li>Lost track of what you've avoided? <strong>⋯ › Show Avoided…</strong> lists it all, with <strong>Unavoid</strong>
+and <strong>Unavoid All Temporary</strong>.</li>
+</ul>
+</div>
+<div class="plat only-android" data-label="Android">
+<ul>
+<li><strong>Touch and hold</strong> a system, department or channel for everything: Hold Here, Avoid Until Restart,
+Avoid Permanently, Unavoid, and Edit Channel… or Edit Talkgroup….</li>
+<li>Avoided items show dimmed, marked Avoided or Avoided until restart. To see them all, <strong>⋯ › Show
+Avoided</strong>.</li>
+</ul>
+</div>
+<p>Switches, holds, avoids and edits all happen on the scanner itself, the same as if you'd done them on its front
+panel. Edits go through the scanner's own menus, so it stops scanning for a few seconds, and RadScan mutes the audio
+meanwhile so you don't have to listen to the key beeps.</p>
+<div class="tip" data-label="Good to know">
+<p>RadScan shows quick keys but doesn't assign them. Lists it makes itself (packs, Saved Frequencies) get the lowest
+free quick key, switched on.</p>
+</div>
+
+<h2 id="profiles">Scan profiles: everything at once</h2>
+<p>On the scanner, going from "everything" to "just fire and EMS" means visiting a list of lists and a list of 39
+service types, one item at a time. A <strong>scan profile</strong> remembers which favorites lists are scanned, which
+service types are on, or both, and switches the lot in one tap.</p>
+<p>Some to get you started:</p>
+<ul>
+<li><strong>Everyday:</strong> your local lists, with the service types you usually like.</li>
+<li><strong>Public Safety:</strong> only the law, fire and EMS service types, whichever lists are on.</li>
+<li><strong>Storm:</strong> Ham (for the Skywarn nets), Emergency Ops, and your county's public safety.</li>
+<li><strong>Race day:</strong> Race Officials and Race Teams, and nothing to distract you.</li>
+<li><strong>Road trip:</strong> the lists for where you're headed.</li>
+</ul>
+<h3>Making one</h3>
+<ol>
+<li>In Favorites, tap <strong>New Scan Profile…</strong>. It starts from whatever the scanner scans right now, so the
+quickest way is to set things up the way you like first.</li>
+<li>Give it a <strong>Name</strong>.</li>
+<li>Turn on <strong>Set Lists</strong> and switch on the lists you want, and/or <strong>Set Service Types</strong>
+and pick them. They're grouped (Public Safety; Government and Utilities; Air, Rail and Business; Hobby and Racing;
+Custom), each group with All and None.</li>
+<li>Tap <strong>Save</strong>.</li>
+</ol>
+<p>A profile that sets only lists leaves the service types alone, and vice versa. Lists added to the scanner later
+are left as they are.</p>
+<h3>Using them</h3>
+<ul>
+<li><strong>Tap a profile</strong> to switch to it. The one in use has a tick, and RadScan says what's being scanned
+("Scanning Metro, County · 12 of 39 service types").</li>
+<li>Changed things by hand and like it better? Touch and hold the profile and choose <strong>Update to What It Scans
+Now</strong>.</li>
+<li><strong>Edit</strong>, rename (in the editor) or <strong>Delete</strong> from the profile's menu.</li>
+</ul>
+<div class="tip" data-label="Good to know">
+<p>Scan profiles are RadScan's, not the scanner's. They're kept on your device, separately for each scanner<span
+class="only-android">, and come back with Android's device backup</span>. They're not the same as the "profiles" in Uniden's Sentinel software, which are
+snapshots of the scanner's whole setup. Profiles find lists by name, so if you rename a list in Sentinel, edit the
+profiles that use it.</p>
+</div>
+
+<h2 id="packs">Channel packs: whole sets in one go</h2>
+<p>Some channels are the same everywhere: marine calling, aircraft emergency, the FRS and GMRS channels on every
+family's walkie-talkies. Channel packs put a whole set on the scanner at once, from the FCC's rules, the Coast Guard,
+the FAA and the federal interoperability guide.</p>
+<table>
+<thead><tr><th scope="col">Pack</th><th scope="col">What's in it</th></tr></thead>
+<tbody>
+<tr><td><strong>Marine VHF</strong><br>48 channels</td><td>Distress and calling, recreational, commercial and port,
+Coast Guard and government, coast stations.</td></tr>
+<tr><td><strong>Aircraft Common</strong><br>15 channels</td><td>Nationwide channels: emergency, air-to-air, search and
+rescue, UNICOM.</td></tr>
+<tr><td><strong>FRS/GMRS</strong><br>30 channels</td><td>All 22 channels, plus the 8 GMRS repeater inputs.</td></tr>
+<tr><td><strong>MURS</strong><br>5 channels</td><td>License-free business and personal channels.</td></tr>
+<tr><td><strong>Business Itinerant</strong><br>18 channels</td><td>Color-dot and itinerant channels: stores, events,
+security, crews.</td></tr>
+<tr><td><strong>Interoperability</strong><br>15 channels</td><td>National public-safety interoperability channels,
+VHF, UHF and 800 MHz.</td></tr>
+</tbody>
+</table>
+<h3>Adding one</h3>
+<ol>
+<li>In Favorites, under Add to the Scanner, tap <strong>Channel Packs</strong>, then a pack.</li>
+<li>Tap <strong>Add to the Scanner</strong>, and leave the scanner alone until it's done.</li>
+</ol>
+<ul>
+<li><strong>Each pack becomes its own favorites list</strong>, named after the pack, with a group for each part of it,
+and switched on with the lowest free quick key. Switch it on and off like any other list.</li>
+<li><strong>Its service type is switched on for you</strong> if it was off, so the new channels don't sit there
+unheard.</li>
+<li><strong>How long:</strong> through the scanner's menus, about 6 seconds a channel: about 6 minutes for Marine VHF,
+1 to 4 for the rest. With the <a href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">Writable
+FTP account</a> set up, about 2 minutes for Marine and 1 for the others.</li>
+<li><strong>Bring Back in Line</strong> puts a pack back the way it came if it's been changed (and takes off channels
+added to it by hand). <strong>Remove from the Scanner</strong> takes the whole list off; you can add it again any
+time.</li>
+</ul>
+<p>The packs are the channels that are the same everywhere. Local ones, like your airport's tower, aren't in them:
+add those with <a href="#saved">Saved Frequencies</a>, or from Sentinel. For ham repeaters, there's <a
+href="sds200-map.html?ios#chirp" data-android="sds200-map.html?android#chirp">CHIRP import</a>.</p>
+
+<h2 id="saved">Saved Frequencies</h2>
+<p>Found something on the waterfall, or heard it during a search? Save it. Tap the bookmark on the waterfall, use
+<span class="only-ios"><strong>⋯ › Save Frequency…</strong></span><span class="only-android">the <strong>⋮</strong>
+menu at the top of the Scanner tab</span> when a search stops on something, or add one by hand with Favorites ›
+<strong>Add to Saved Frequencies…</strong>.</p>
+<ul>
+<li>It goes in a favorites list called <strong>Saved Frequencies</strong>, in a group for its part of the spectrum:
+VHF Low, Aircraft, VHF High, UHF, 800 MHz or 1.2 GHz.</li>
+<li>Give it a name, or leave it blank and it's named after its frequency.</li>
+<li>Pick a <strong>Service Type</strong>. If that type is switched off, RadScan offers <strong>Also Switch On</strong>
+it, so the scanner will actually stop there.</li>
+</ul>
+
+<h2 id="service-types">Service types, the quiet filter</h2>
+<p>Every channel has a service type, and the scanner skips any channel whose type is switched off, without a word.
+Out of the box, only five are on: Law Dispatch, Fire Dispatch, EMS Dispatch, Multi-Dispatch and Custom 1. So if a
+list is on, in range and not avoided, and still silent, its service type is the first thing to check.</p>
+<ul>
+<li>Each channel's type shows as a tag in Favorites.</li>
+<li>The easy way to change many at once is a <a href="#profiles">scan profile</a> with Set Service Types.</li>
+<li>Channel packs, Ham Repeaters and Saved Frequencies switch on the types they need, or offer to.</li>
+</ul>
+
+<h2 id="sentinel">Using Sentinel too</h2>
+<p>Uniden's Sentinel software is still the place for big programming jobs: building lists from the RadioReference
+database, setting quick keys and Location Control. Use it as you always have. When the scanner's favorites change,
+RadScan notices and reads them again; pull down in Favorites to do it right away. The only thing to watch is <a
+href="#profiles">scan profiles</a>, which find lists by name.</p>
+
+<nav class="more-guides" aria-labelledby="more-guides">
+<h2 id="more-guides">More guides</h2>
+<ul>
+<li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
+Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and
+Range</strong><span>How the scanner decides what's near enough to scan.</span></a></li>
+<li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP
+Files</strong><span>The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span></a></li>
+</ul>
+</nav>
+
+<footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
+Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
+with.
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

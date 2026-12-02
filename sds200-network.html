@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting Your SDS200 to Your Network: RadScan with the SDS200</title>
+<meta name="description" content="Getting a Uniden SDS200 and RadScan talking over your home network: adding the scanner, keeping its address, and what to check when it isn't found.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
+</head>
+<body>
+<main>
+<h1>Connecting Your SDS200 to Your Network</h1>
+<p class="muted">The SDS200 has an Ethernet port and no Wi-Fi, and RadScan reaches it over your home network. Plug the
+scanner into your router, put your device on the same network, tap a button. When it isn't that smooth, it's
+nearly always something in the network, and this guide helps you find which part.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<ol>
+<li><a href="#need">What you need</a></li>
+<li><a href="#add">Adding the scanner to RadScan</a></li>
+<li><a href="#address">When the scanner's address changes</a></li>
+<li><a href="#trouble">When RadScan can't find it</a></li>
+<li><a href="#several">More than one scanner</a></li>
+<li><a href="#away">Away from home</a></li>
+<li><a href="#ports">Under the hood: ports and protocols</a></li>
+</ol>
+</nav>
+
+<h2 id="need">What you need</h2>
+<ul>
+<li><strong>The scanner on your network by cable:</strong> from its Ethernet port to your router, or to a switch
+that's plugged into your router.</li>
+<li><strong>Your <span class="only-ios">iPhone, iPad or Mac</span><span class="only-android">phone or
+tablet</span> on the same network:</strong> the Wi-Fi of that same router.</li>
+<li><strong>The scanner's address</strong>, only if the search doesn't find it. It's on the scanner under
+<strong>Menu › Settings › LAN Settings</strong>.</li>
+</ul>
+<div class="tip" data-label="Good to know">
+<p>"The same network" means more than the same house. A guest Wi-Fi network, a Wi-Fi extender that makes its own
+network, or a second router (including a mesh unit set up as its own router) each create a separate network. The
+scanner's controls sometimes get through one of those. Its audio usually doesn't.</p>
+</div>
+
+<h2 id="add">Adding the scanner to RadScan</h2>
+<p>RadScan looks for the scanner only when you ask. It checks every address on your network ("are you an SDS200?")
+and lists whatever answers. It takes a few seconds.</p>
+<div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
+<ol>
+<li><strong>The first time:</strong> on the Welcome screen, tap <strong>Find My Radio</strong>, choose your scanner,
+and tap <strong>Connect</strong>.</li>
+<li><strong>Later, or another scanner:</strong> go to <strong>Settings › Scanners › Add Scanner…</strong>. On the
+Uniden SDS200 card, tap <strong>Search This Network</strong>, then <strong>Add</strong> beside your scanner. Give it a
+name if you like ("Shack", "Kitchen"). It's only what RadScan calls it, and nothing changes on the scanner.</li>
+<li><strong>Not found?</strong> Type its <strong>IP Address</strong> on the same card and tap <strong>Add by IP
+Address</strong>.</li>
+</ol>
+<p>iOS asks for <strong>Local Network</strong> access the first time RadScan searches: tap Allow. If that first search
+comes back empty right after you allowed it, tap Search Again, because the first one went out before the permission
+did. If you didn't allow it, turn it on in <strong>Settings › Apps › RadScan › Local Network</strong>. On a Mac it's
+<strong>System Settings › Privacy &amp; Security › Local Network</strong>.</p>
+</div>
+<div class="plat only-android" data-label="Android">
+<ol>
+<li><strong>The first time:</strong> on the Welcome screen, tap <strong>Find My Radio</strong> and choose your
+scanner.</li>
+<li><strong>Later, or another scanner:</strong> go to <strong>Settings › Scanners › Add Scanner</strong>. On the
+Uniden SDS200 card, tap <strong>Search This Network</strong> and pick yours under Found on this network. Give it a
+name if you like ("Shack", "Kitchen"). It's only what RadScan calls it, and nothing changes on the scanner.</li>
+<li><strong>Not found?</strong> Type its <strong>IP Address</strong> on the same card and tap <strong>Add by IP
+Address</strong>.</li>
+</ol>
+<p>On Android 17, the system asks whether RadScan may reach devices on your local network, the first time you search
+or connect: tap Allow. Earlier versions of Android don't ask. If you said no, allow it in <strong>Android Settings ›
+Apps › RadScan › Permissions</strong>. When a search comes up empty, <strong>Open RadScan Settings</strong> takes you
+there.</p>
+</div>
+<p>Next, RadScan offers to set up the scanner's FTP server. It's optional, but the map needs it: <a
+href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">here's how</a>. Or choose Not Now and come
+back to it later.</p>
+
+<h2 id="address">When the scanner's address changes</h2>
+<p>Your router lends the scanner its address, and now and then (after a power cut, say) it hands out a different one.
+RadScan remembers the scanner by its address, so it notices straight away.</p>
+<div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
+<p>The Scanner tab says <strong>No answer from the scanner.</strong> Tap <strong>Find Scanner</strong>, then tap your
+scanner to use its new address. Or type it in yourself: <strong>Settings › Scanners</strong>, tap
+<strong>ⓘ</strong> beside the scanner, and change the <strong>Address</strong>.</p>
+</div>
+<div class="plat only-android" data-label="Android">
+<p>The Scanner tab says the scanner can't be reached. Tap <strong>Change Address</strong> there, or the pencil beside
+the scanner in <strong>Settings › Scanners</strong>, and give it the new one (it's on the scanner under Menu ›
+Settings › LAN Settings).</p>
+</div>
+<div class="tip" data-label="Keep it put">
+<p>To stop the address moving at all, have your router always give the scanner the same one. In the router's
+settings this is usually called a <strong>DHCP reservation</strong> or <strong>static lease</strong>: pick the
+scanner from the list of devices, and save.</p>
+</div>
+
+<h2 id="trouble">When RadScan can't find it</h2>
+<p>If the search says <strong>No scanner answered</strong>, or a saved scanner shows <strong>No answer from the
+scanner</strong>, go down this list:</p>
+<ol>
+<li><strong>The scanner is on, with its network cable in.</strong> Menu › Settings › LAN Settings should show an
+address.</li>
+<li><strong>Your device is on Wi-Fi, on the same network as the scanner,</strong> and not a guest network. RadScan
+doesn't search over cellular data.</li>
+<li><strong>RadScan is allowed on the local network</strong> (<a href="#add">above</a>).</li>
+<li><strong>No VPN is in the way.</strong> VPNs, including ad blockers and privacy apps that use one, can stop or
+slow the scanner's audio. Turn it off, or set it to allow local network traffic.</li>
+<li><strong>Your router doesn't keep devices apart.</strong> Some routers and mesh systems keep wireless devices from
+reaching wired ones, often called AP isolation or client isolation. Turn it off for your network.</li>
+<li><strong>The scanner is on a different subnet or VLAN?</strong> The search only covers your device's own network
+(and on a very large one, just the 256 addresses nearest your device). Add the scanner by its IP address
+instead.</li>
+</ol>
+<p><strong>Controls work but there's no sound?</strong> That's the classic sign of two networks: commands can cross a
+router, but the scanner's audio usually can't. Run the <strong>Connection Test</strong> (<span
+class="only-ios">Help › Connection Test</span><span class="only-android">Settings › Help › Support › Connection
+Test</span>, or Test Connection on the Listen card). It tells you
+whether the device and the scanner are on different networks, whether the audio is being blocked, and whether
+another device has it. Some audio trouble isn't the network at all: the scanner plays to one listener at a time. See
+<a href="support.html" data-android="support-android.html">Support</a>.</p>
+
+<h2 id="several">More than one scanner</h2>
+<p>Save as many as you like. RadScan works with one at a time: switch in Settings › Scanners<span class="only-ios">,
+or from the menu on the Scanner tab's title</span>. The scanner you leave keeps scanning, and listening carries
+over to the new one.</p>
+
+<h2 id="away">Away from home</h2>
+<p>RadScan is built for your own network, and listening from elsewhere isn't something it's set up or tested for.
+VPNs usually let commands through and stop the audio, for the reason under <a href="#ports">ports and
+protocols</a>.</p>
+<p><strong>Please don't forward the scanner's ports to the internet.</strong> Its audio server jams when a connection
+to it ends badly, and the internet is full of programs knocking on doors to see what answers. One knock on the
+scanner's audio port can leave it silent until it restarts.</p>
+
+<h2 id="ports">Under the hood: ports and protocols</h2>
+<p>For the network-minded, and for anyone setting up a firewall:</p>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">How</th></tr></thead>
+<tbody>
+<tr><td><strong>Finding and controlling</strong> the scanner</td><td>UDP port 50536 on the scanner, one command per
+packet. The search sends to every address on your device's own subnet.</td></tr>
+<tr><td><strong>Audio</strong></td><td>RTSP on TCP port 554 to start and stop it. The audio itself comes back as RTP
+over UDP (G.711 µ-law, 8 kHz mono) to a port your device names when it asks.</td></tr>
+<tr><td><strong>FTP</strong> (optional, for the map, backups and big changes)</td><td>TCP port 21 unless you change
+it, with passive-mode data connections.</td></tr>
+<tr><td><strong>RadScan to RadScan</strong> (who's listening, taking over)</td><td>Bonjour, service
+<code>_radscan._tcp</code>.</td></tr>
+</tbody>
+</table>
+<p>That audio row is why a second router breaks the sound: the scanner sends its audio to a port your device named,
+and the router in between has no idea where that port lives.</p>
+
+<nav class="more-guides" aria-labelledby="more-guides">
+<h2 id="more-guides">More guides</h2>
+<ul>
+<li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
+and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
+<li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and
+Range</strong><span>How the scanner decides what's near enough to scan.</span></a></li>
+<li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP
+Files</strong><span>The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span></a></li>
+</ul>
+</nav>
+
+<footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
+Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
+with.
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

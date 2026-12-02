@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Scanner's Location and Range: RadScan with the SDS200</title>
+<meta name="description" content="How the Uniden SDS200 decides what's near enough to scan, how to set its location and range from RadScan, and why something might not be scanning.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
+</head>
+<body>
+<main>
+<h1>Your Scanner's Location and Range</h1>
+<p class="muted">An SDS200 doesn't scan everything it knows about. It scans what's near where it thinks it is. Here's
+how it decides, how to move it without a single turn of the knob, and what to check when something goes quiet.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<ol>
+<li><a href="#how">How the scanner decides what's near</a></li>
+<li><a href="#set">Setting the location</a></li>
+<li><a href="#range">Choosing a range</a></li>
+<li><a href="#location-control">Location Control: lists that ignore all this</a></li>
+<li><a href="#quiet">Why isn't it scanning that?</a></li>
+</ol>
+</nav>
+
+<h2 id="how">How the scanner decides what's near</h2>
+<p>Every system in the SDS200's database, and every site and department in favorites lists built from it, carries an
+area, usually a circle: a center, and a radius that covers the area it serves. A county sheriff gets a county-sized circle; a city's
+fire department gets a city-sized one.</p>
+<p>The scanner has a circle of its own: its <strong>location</strong>, and a <strong>range</strong> around it in
+miles. It scans whatever overlaps that circle, and skips the rest. Move the scanner's location and a different set of
+systems lights up, which is wonderful in a car with a GPS receiver and baffling at home when the location is wrong.</p>
+<p>RadScan's map draws exactly this: the scanner's circle, with places inside it in blue and those outside it in
+gray. If you're wondering what the scanner thinks is "near", the map is the quickest way to see it (<a
+href="sds200-map.html?ios" data-android="sds200-map.html?android">the map guide</a> covers setting it up).</p>
+
+<h2 id="set">Setting the location</h2>
+<h3>From RadScan</h3>
+<p>It's on the map, in the <strong>Scanner Location</strong> card: the scanner's coordinates, a
+<strong>Range</strong> menu, and <strong>Move Scanner Here</strong>. The card stays open until the scanner has a
+location, then folds away to the target button at the bottom right of the map.</p>
+<ol>
+<li>On the <strong>Site</strong> tab, choose <strong>Map</strong><span class="only-ios"> (on iPad, it's on the Scan
+screen)</span>, and tap the target button.</li>
+<li>Tap <strong>Move Scanner Here</strong>. RadScan says how far that is from where the scanner is set now, and what
+it'll scan there.</li>
+<li>Tap <strong>Move Scanner</strong>. Your range stays as it was.</li>
+</ol>
+<p>RadScan asks your device where it is, once, and sends that position to the scanner. It goes only to the scanner and
+isn't kept. The first time, your device asks whether RadScan may use your location: it's only needed for this<span
+class="only-ios">, and for showing you on the map</span>.</p>
+<p><strong>Range</strong> changes as soon as you pick one. Stay within 50 miles, the scanner's own limit.</p>
+<div class="tip" data-label="Good to know">
+<p>The map, and so the Scanner Location card, needs the scanner's FTP server with a Read Only login: <a
+href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">here's how</a>. You can still set the
+location on the scanner itself without it. On the Virtual Scanner, the location stays put in its fictional Demo
+County, Kansas.</p>
+</div>
+
+<h3>On the scanner itself</h3>
+<p>Under <strong>Menu › Set Your Location and Range</strong>, the SDS200 offers four ways, each with its own starting
+range:</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Where it puts you, and the range it starts with</th></tr></thead>
+<tbody>
+<tr><td><strong>Enter Zip/Postal Code</strong></td><td>The center of that ZIP or postal code, with a range of 10 miles.
+Quick, and close enough for local listening.</td></tr>
+<tr><td><strong>Auto Locate</strong></td><td>The tower of a Motorola or P25 system the scanner can hear, with a range of
+30 miles.</td></tr>
+<tr><td><strong>Set Manual Location</strong></td><td>The exact latitude and longitude you type, with a range of 0
+miles.</td></tr>
+<tr><td><strong>A GPS receiver</strong> (sold separately)</td><td>Wherever the scanner is, updated as it moves, with a
+range of 0 miles.</td></tr>
+</tbody>
+</table>
+<p>Move Scanner Here is the manual method without the typing: your position, set from your phone. If your
+scanner has a GPS receiver connected, it keeps its location up to date by itself.</p>
+
+<h2 id="range">Choosing a range</h2>
+<p>The range is how far out from its location the scanner reaches, from <strong>0 to 50 miles</strong>, Uniden's limit for the SDS200.</p>
+<ul>
+<li><strong>0 miles</strong> means "I'm exactly here": a system is scanned only if its own circle covers the spot.
+Ideal on the move, where the scanner picks up and drops systems as you drive through them.</li>
+<li><strong>Bigger</strong> takes in more systems, including ones whose areas only reach toward you. Good for a base
+station that should hear the next town over.</li>
+<li><strong>Too big</strong>, and you're listening to a public works department two counties away while the call you
+wanted waits its turn.</li>
+</ul>
+<p>Missing something you expect? Widen it. Hearing too much from too far? Narrow it. The map shows the change right
+away.</p>
+
+<h2 id="location-control">Location Control: lists that ignore all this</h2>
+<p>Each favorites list has a <strong>Use Location Control</strong> setting, and everything above applies only to lists
+that use it. With it off, everything in the list is scanned wherever the scanner is set. That suits a list of
+channels you always want, location or not.</p>
+<ul>
+<li><strong>On the scanner,</strong> a new list starts with it off. It's under <strong>Menu › Manage Favorites ›</strong>
+the list <strong>› Use Location Control</strong>, or in the list's settings in Sentinel.</li>
+<li><strong>In RadScan,</strong> tap a place on the map and its card says which list it's in, and whether that list
+uses Location Control. RadScan shows the setting but leaves changing it to the scanner and Sentinel.</li>
+</ul>
+<p>So if moving the scanner changes nothing, check this first: a list with Location Control off doesn't care where the
+scanner is.</p>
+
+<h2 id="quiet">Why isn't it scanning that?</h2>
+<p>When a channel you expect stays quiet (or the scanner says <strong>Nothing to Scan</strong>), it's almost always
+one of these. Check them in order:</p>
+<ol>
+<li><strong>Its favorites list is switched on.</strong> In RadScan, that's the list's switch under the star (☆).</li>
+<li><strong>Its service type is on.</strong> Every channel has one (Law Dispatch, Fire-Tac, Ham, Railroad…), and the
+scanner skips channels whose service type is off. Out of the box, only five are on: Law Dispatch, Fire Dispatch,
+EMS Dispatch, Multi-Dispatch and Custom 1. Plenty of "why can't I hear it" comes down to this. In RadScan, a scan
+profile can set them: see <a href="sds200-favorites.html?ios#service-types"
+data-android="sds200-favorites.html?android#service-types">service types</a>.</li>
+<li><strong>It's inside the scanner's circle</strong>, if its list uses Location Control. On the map, blue is in
+range and gray is outside. Tap a place to see which, and the filter's <strong>Only What's in Range</strong> (on at
+first) hides the gray ones.</li>
+<li><strong>It isn't avoided.</strong> An avoided channel, department or system is skipped until you unavoid it. A
+place's card on the map says so, and Favorites shows avoided items dimmed, marked Avoided.</li>
+</ol>
+
+<nav class="more-guides" aria-labelledby="more-guides">
+<h2 id="more-guides">More guides</h2>
+<ul>
+<li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
+Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
+and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
+<li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP
+Files</strong><span>The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span></a></li>
+</ul>
+</nav>
+
+<footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
+Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
+with.
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

@@ -140,6 +140,26 @@ p { margin: 0; }
 .nav-links { display: flex; gap: 24px; font-size: 15px; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
+/* Guides: a pull-down of the how-to pages (sds200-*.html), grouped under a .menu-eyebrow per radio. A click or tap
+   opens it; a click elsewhere, Escape, or moving focus out closes it. To add a guide, add a .menu-item to #guide-menu. */
+.nav-menu { position: relative; display: flex; align-items: center; }
+.nav-menu > button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 6px; color: var(--muted); font: inherit; }
+.nav-menu > button:hover, .nav-menu > button[aria-expanded="true"] { color: var(--text); }
+.nav-menu > button svg { width: 10px; height: 10px; transition: transform .25s var(--ease); }
+.nav-menu > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.menu-panel { position: absolute; top: calc(100% + 22px); right: -14px; width: 340px; padding: 8px; border-radius: var(--r);
+  max-height: calc(100vh - var(--nav) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 60px -20px rgba(0, 0, 0, .9);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s; }
+.nav-menu.open .menu-panel { opacity: 1; visibility: visible; transform: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s; }
+.menu-eyebrow { margin: 6px 12px 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
+.nav-links .menu-item { display: grid; gap: 4px; padding: 12px; border-radius: var(--r); color: var(--text); }
+.nav-links .menu-item:hover, .nav-links .menu-item:focus-visible { background: rgba(255, 255, 255, .06); }
+.menu-item strong { font-weight: 650; font-size: 15px; line-height: 1.3; }
+.menu-item .menu-desc { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
 /* The iPhone and iPad | Android switch, as a two-position band selector */
 .platform { display: flex; margin-left: auto; border-radius: var(--r); background: rgba(8, 9, 12, .6); box-shadow: inset 0 0 0 1px var(--line-2); }
 .platform button { appearance: none; border: 0; cursor: pointer; background: none; color: var(--muted); white-space: nowrap;
@@ -375,7 +395,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
 
 /* Tablet */
 @media (max-width: 1080px) {
-  .nav-links a:not(.keep) { display: none; }
+  .nav-links > a:not(.keep) { display: none; }
   .nav .wrap { gap: 16px; }
 }
 @media (max-width: 960px) {
@@ -409,6 +429,8 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   .platform button { padding: 0 11px; }
   .brand { font-size: 17px; }
   .nav .wrap { gap: 10px; }
+  .nav-links { gap: 16px; }
+  .menu-panel { position: fixed; top: calc(var(--nav) + 4px); left: var(--gutter); right: var(--gutter); width: auto; }
   .hero { --trace-top: 16px; --trace-h: 84px; --field-h: min(580px, 150vw); }
   .hero-grid { grid-template-columns: 1fr; min-height: 0; align-items: start; padding-top: calc(var(--nav) + 30px); }
   .hero-copy { padding-bottom: 0; }
@@ -440,7 +462,14 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   .keys { grid-template-columns: auto 1fr auto 1fr; }
   footer .wrap { grid-template-columns: 1fr; }
 }
-@media (max-width: 400px) { .brand { font-size: 0; gap: 0; } }
+@media (max-width: 400px) {
+  .brand { font-size: 0; gap: 0; flex-shrink: 0; }
+  .brand img { width: 28px; height: 28px; }
+  .nav .wrap { gap: 6px; }
+  .platform button { padding: 0 8px; }
+  .nav-links { gap: 10px; font-size: 14px; }
+  .nav-menu > button { gap: 4px; }
+}
 </style>
 </head>
 <body>
@@ -462,6 +491,28 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
       <a href="#mac" class="only-ios">Mac</a>
       <a href="#ipad" class="only-android">Tablets</a>
       <a href="#pricing">Pricing</a>
+      <div class="nav-menu">
+        <button type="button" aria-expanded="false" aria-controls="guide-menu">Guides<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="menu-panel" id="guide-menu">
+          <p class="menu-eyebrow">SDS200</p>
+          <a class="menu-item" href="sds200-network.html?ios" data-android="sds200-network.html?android">
+            <strong>Connecting to Your Network</strong>
+            <span class="menu-desc">Getting the scanner and your device talking, and keeping it that way.</span>
+          </a>
+          <a class="menu-item" href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android">
+            <strong>Favorites, Scan Profiles and Channel Packs</strong>
+            <span class="menu-desc">What to scan, switched from one screen instead of a dozen menus.</span>
+          </a>
+          <a class="menu-item" href="sds200-location.html?ios" data-android="sds200-location.html?android">
+            <strong>Location and Range</strong>
+            <span class="menu-desc">How the scanner decides what's near enough to scan.</span>
+          </a>
+          <a class="menu-item" href="sds200-map.html?ios" data-android="sds200-map.html?android">
+            <strong>The Map, FTP and CHIRP Files</strong>
+            <span class="menu-desc">The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span>
+          </a>
+        </div>
+      </div>
       <a class="keep" href="support.html" data-android="support-android.html">Support</a>
     </nav>
   </div>
@@ -588,7 +639,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
       <h2 class="display h2 reveal">Know who's on the air.</h2>
       <p class="body reveal" style="--d:1">See where the traffic is coming from, and who is talking.</p>
       <div class="tri">
-        <p class="def def-map reveal"><strong>The map</strong> shows your sites, departments and nearby repeaters, lit up by what's on the air now and in the last few minutes.</p>
+        <p class="def def-map reveal"><strong>The map</strong> shows your sites, departments and nearby repeaters, lit up by what's on the air now and in the last few minutes. On an SDS200 it needs the scanner's FTP server: <a href="sds200-map.html?ios" data-android="sds200-map.html?android">see the guide</a>.</p>
         <div class="stage reveal" style="--d:1">
           <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="pulse"></i></div>
           <figure class="phone only-ios"><img src="img/iphone-04-map.webp" width="780" height="1696" loading="lazy" alt="Site map in RadScan: the site's range, departments and repeaters, colored by what's on the air."></figure>
@@ -697,7 +748,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
         <h3 class="reveal">Nothing to sign up for.</h3>
         <p class="reveal" style="--d:1">No account, no analytics, no tracking. RadScan doesn't collect anything about you. <a href="privacy.html" data-android="privacy-android.html">Read the privacy policy</a>.</p>
         <h3 class="reveal">Questions?</h3>
-        <p class="reveal" style="--d:1">The <a href="support.html" data-android="support-android.html">support page</a> covers setup and the common snags, or write to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>.</p>
+        <p class="reveal" style="--d:1">The <a href="support.html" data-android="support-android.html">support page</a> covers the common snags, and the guides (under Guides, up top) walk through setup, starting with <a href="sds200-network.html?ios" data-android="sds200-network.html?android">Connecting Your SDS200 to Your Network</a>. Or write to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>.</p>
         <p class="reveal laws" style="--d:2">Laws on listening and recording vary by place, and you're responsible for following yours. RadScan only receives: it never makes a radio transmit.</p>
       </div>
     </div>
@@ -740,6 +791,20 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     b.addEventListener('click', function () { show(b.getAttribute('data-platform-set'), true); });
   });
   show(root.getAttribute('data-platform') === 'android' ? 'android' : 'ios', false);
+})();
+
+/* The Guides pull-down: a click or tap opens and closes it; a click elsewhere, Escape, or focus leaving it closes it. */
+(function () {
+  var menu = document.querySelector('.nav-menu');
+  if (!menu) return;
+  var btn = menu.querySelector('button');
+  function set(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
+  });
+  menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) set(false); });
 })();
 </script>
 <script src="js/gsap.min.js"></script>

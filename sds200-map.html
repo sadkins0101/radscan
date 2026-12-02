@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Map, FTP and CHIRP Files: RadScan with the SDS200</title>
+<meta name="description" content="How RadScan's map finds your SDS200's sites, departments and ham repeaters: setting up the scanner's FTP server, and importing CHIRP files from RepeaterBook.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
+</head>
+<body>
+<main>
+<h1>The Map, FTP and CHIRP Files</h1>
+<p class="muted">RadScan's map shows your Uniden SDS200's sites, departments and nearby ham repeaters, lighting up as
+they come on the air. Two things put them there: the scanner's FTP server, and a CHIRP file of the repeaters near you.
+A little setup, and you're watching the band.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<ol>
+<li><a href="#map">How the map finds things</a></li>
+<li><a href="#ftp">Enabling FTP access on your SDS200</a></li>
+<li><a href="#chirp">Importing CHIRP files</a></li>
+<li><a href="#device">Getting a CHIRP file onto your device</a></li>
+<li><a href="#missing">When something's missing from the map</a></li>
+</ol>
+</nav>
+
+<h2 id="map">How the map finds things</h2>
+<p>The map (Site › Map) shows three kinds of things, and each gets its place a different way.</p>
+<ul>
+<li><strong>Your sites and departments.</strong> The map shows the sites and departments in your scanner's
+<strong>favorites lists</strong>, not the full database. When favorites lists are programmed from the RadioReference database
+(with Uniden's Sentinel software, for example), each trunked site and each department comes with a location: a center
+and a range in miles, or an area of rectangles. That location lives only in the favorites files on the scanner's
+memory card. The scanner doesn't report it over the network connection RadScan uses for control and audio, so
+RadScan reads those files over the scanner's own <strong>FTP server</strong>. That's the one thing the map can't do
+without.</li>
+<li><strong>Ham repeaters.</strong> The favorites files keep no location for a single channel, so RadScan places a
+repeater by its name: a callsign first, then the town. It looks up the town<span class="only-ios"> with Apple
+Maps</span><span class="only-android"> with your device's geocoding service</span> and, if there's no town, the
+callsign's public FCC license address (US callsigns). The spot is approximate: the town, not the tower.
+<strong>CHIRP files</strong> bring in repeaters already named that way, and repeaters you program yourself are placed
+too, if they're in the Ham service type and their names start with a callsign.</li>
+<li><strong>Your scanner and its range.</strong> The map draws where the scanner is set and the range it scans.
+<strong>Move Scanner Here</strong>, on the map, moves it to your device's location, and the range is set in the
+same card.</li>
+</ul>
+<p>Green means on the air now, orange within the last minute, and yellow fades over five minutes. Blue is inside the
+scanner's range; gray is outside it.</p>
+<p>To see the map before setting anything up, open the Virtual Scanner: its map needs no FTP.</p>
+
+<h2 id="ftp">Enabling FTP access on your SDS200</h2>
+<p>FTP is older than the web and about as fancy as it sounds, but it's how the SDS200 lets programs on your network
+read and write the files on its memory card, with user names and passwords you set on the scanner. RadScan uses it
+for a handful of things, and everything else works without it.</p>
+
+<h3>What it's for</h3>
+<table>
+<thead><tr><th scope="col">The scanner's account</th><th scope="col">What it lets RadScan do</th></tr></thead>
+<tbody>
+<tr><td><strong>Read Only</strong><br>needed for the map</td><td>Place your sites and departments on the map. Back up your
+favorites and the scanner's settings. Show channel names and marks on the waterfall.</td></tr>
+<tr><td><strong>Writable</strong><br>optional</td><td>Send a big change (more than 10 channels, from a CHIRP file or
+a channel pack) in about a minute, instead of about 6 seconds a channel through the scanner's menus. Put a backup of
+your favorites back on the scanner (Restore Favorites).</td></tr>
+</tbody>
+</table>
+<p>Without FTP you can still listen, hold, skip and avoid, switch favorites lists and scan profiles, add channel packs
+and repeaters (through the menus, more slowly), save frequencies, use the waterfall and Trunk Activity, and get alerts
+and recordings.</p>
+
+<h3>What RadScan does with it</h3>
+<ul>
+<li><strong>Reading</strong> (Read Only account): RadScan reads the <code>favorites_lists</code> folder (in
+<code>BCDx36HP</code> on the scanner's memory card), that is <code>f_list.cfg</code> and the <code>f_*.hpd</code>
+files. It reads them when it connects, whenever the scanner's
+favorites change (after you edit them in Sentinel, for example), and after RadScan programs the scanner. A backup
+also takes the scanner's settings files. The scanner keeps scanning while it's read. RadScan never deletes or
+renames anything on the card.</li>
+<li><strong>Writing</strong> (Writable account): RadScan backs up all your favorites first (no backup, no write),
+then writes only the favorites files that changed, reads each one back to check it, and puts the old file back if
+it doesn't match. It keeps your last 10 backups made this way.</li>
+<li><strong>While it writes, the scanner stops scanning for about a minute.</strong> RadScan puts the scanner in its
+FTP mode itself and takes it out again; the scanner is quiet for a few more seconds, then scans again by itself, with
+the new channels in place. You don't need to restart it or touch its menus. Just keep RadScan open until it's
+done.</li>
+</ul>
+
+<h3>Step 1: on the scanner</h3>
+<p>The scanner needs to be on your network by Ethernet already. Its address is under Menu › Settings › LAN
+Settings.</p>
+<ol>
+<li>Press <strong>Menu</strong> and go to <strong>Settings › LAN Settings › Set FTP Server</strong>.</li>
+<li>Set the <strong>Read Only account</strong>: a user name and a password.</li>
+<li>To let RadScan write, set the <strong>Writable account</strong> too, with a <strong>different user name</strong>
+and a password. The scanner doesn't take the same user name for both.</li>
+<li>The scanner restarts with the new accounts. Write the names and passwords down: you'll type them into RadScan
+next.</li>
+</ol>
+
+<h3>Step 2: in RadScan</h3>
+<div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
+<ol>
+<li>Go to <strong>Settings › Scanners</strong>, tap <strong>ⓘ</strong> beside your scanner, and under Advanced,
+tap <strong>Scanner FTP</strong>. The map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does
+RadScan right after you add a scanner.</li>
+<li>Under <strong>Read Only account</strong>, enter the scanner's <strong>User Name</strong> and
+<strong>Password</strong>. Leave <strong>Port</strong> at 21 unless you've changed it. Tap <strong>Save and
+Test</strong>.</li>
+<li>Optional: do the same under <strong>Writable account</strong>. Testing it puts the scanner in FTP mode, so it
+stops scanning for about half a minute, as writing does.</li>
+</ol>
+<p>A login is kept once its test passes. Scanner FTP then says Read Only or Read and Write. The passwords are
+kept in your device's Keychain and used only to reach your scanner.</p>
+</div>
+<div class="plat only-android" data-label="Android">
+<ol>
+<li>Go to <strong>Settings › Scanners</strong>, tap your scanner's pencil, then <strong>Scanner FTP</strong>. The
+map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does RadScan right after you add a
+scanner.</li>
+<li>Under <strong>Read Only account</strong>, enter the scanner's <strong>User Name</strong> and
+<strong>Password</strong>. Leave <strong>Port</strong> at 21 unless you've changed it. Tap <strong>Save and
+Test</strong>.</li>
+<li>Optional: do the same under <strong>Writable account</strong>. Testing it puts the scanner in FTP mode, so it
+stops scanning for about half a minute, as writing does.</li>
+</ol>
+<p>The passwords stay on this device, encrypted with a key kept in the Android Keystore. They aren't in your
+device's backup, so on a new phone or tablet, enter them again.</p>
+</div>
+<p>FTP isn't encrypted, so use it on your own network. Only one program can use the scanner's FTP server at a time:
+if you use ProScan or another FTP program with the scanner, close it while RadScan reads or writes.</p>
+
+<h3>If the test fails</h3>
+<table>
+<thead><tr><th scope="col">RadScan says</th><th scope="col">What to check</th></tr></thead>
+<tbody>
+<tr><td>Nothing answers on the scanner's FTP port.</td><td>The FTP accounts are set on the scanner (step 1), the
+port is the scanner's (21 unless changed), and the scanner's address in RadScan is current.</td></tr>
+<tr><td>The scanner turned the login down.</td><td>The user name and password match the scanner's exactly. The
+Writable account needs a user name of its own.</td></tr>
+<tr><td>The scanner's FTP server is busy with another connection.</td><td>Another program is using the FTP server.
+Close it, or wait a moment and try again.</td></tr>
+<tr><td>No favorites files on the scanner's FTP server (favorites_lists).</td><td>The scanner's memory card has no
+favorites lists yet. Program at least one (with Sentinel, for example).</td></tr>
+<tr><td>The scanner's FTP server stopped answering.</td><td>The network dropped or the scanner restarted. Try
+again.</td></tr>
+</tbody>
+</table>
+
+<h2 id="chirp">Importing CHIRP files</h2>
+<h3>What a CHIRP file is</h3>
+<p><a href="https://chirpmyradio.com">CHIRP</a> is free, open-source software for programming ham radios. It saves
+channel lists as <strong>CSV files</strong>: plain text, one channel per line, with a header line naming the
+columns. RepeaterBook makes them for any area, and hams and clubs share them. RadScan reads a CHIRP CSV and adds its
+repeaters to your SDS200's favorites, ready to scan and placed on the map.</p>
+<p>It's for <strong>ham repeaters</strong>: channels outside the ham bands the SDS200 receives (10 m, 6 m, 2 m, 1.25
+m, 70 cm, 33 cm and 23 cm) are skipped. For marine, aircraft, FRS/GMRS, MURS and the like, use RadScan's channel
+packs instead.</p>
+
+<h3>Where to get one</h3>
+<ul>
+<li><strong>RepeaterBook</strong> (<a href="https://www.repeaterbook.com">repeaterbook.com</a>). Sign in (exports
+need a RepeaterBook account), search for repeaters by location, proximity, county or state, then choose
+<strong>CHIRP</strong> from the export menu. The file it downloads is ready for RadScan as it is.</li>
+<li><strong>CHIRP itself.</strong> Pull repeaters from RepeaterBook inside CHIRP (Radio › Query data source ›
+RepeaterBook), or open the channels already programmed into your own radio, then save them as a CSV with File ›
+Export (called Export to CSV in recent CHIRP versions).</li>
+<li><strong>Your club or a friend.</strong> Any CHIRP CSV will do. RadScan takes only the repeaters and leaves the
+rest.</li>
+</ul>
+
+<h3>What the file needs</h3>
+<ul>
+<li><strong>A CHIRP CSV:</strong> a text file with CHIRP's header line. CHIRP's own <code>.img</code> files won't
+open; save a CSV with File › Export. Up to 2 MB, which is thousands of repeaters.</li>
+<li><strong>A Frequency for each row:</strong> the repeater's output, which is what you hear. RadScan also uses
+<strong>Name</strong>, <strong>Comment</strong>, <strong>Mode</strong> and the tone columns, for the tone the
+repeater sends (the squelch tone). Columns can be in any order. The rest are ignored: Location is only CHIRP's row
+number, and Duplex and Offset are for transmitting, which the scanner doesn't do.</li>
+<li><strong>No latitude or longitude.</strong> A CHIRP file has no place for them, and RadScan doesn't need them.
+What puts a repeater on the map is its name: <strong>the callsign first in Name, and the town in Comment</strong>
+(or after the callsign in Name). RepeaterBook's files are already made this way.</li>
+</ul>
+<p>A file made by hand needs no more than this (the first line is the header):</p>
+<pre><code>Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
+1,K0DEMO,146.940000,-,0.600000,TSQL,100.0,100.0,023,NN,FM,5.00,,Demoville
+2,W0DEMO,444.125000,+,5.000000,TSQL,131.8,131.8,023,NN,FM,5.00,,Lake Demo</code></pre>
+<p>RadScan names those channels "K0DEMO Demoville" and "W0DEMO Lake Demo", and puts them on the map at those towns.
+(These callsigns and towns are made up; a real file has the repeater's own.) RepeaterBook puts the frequency after
+the callsign in Name, as in "K0DEMO 146.940000", and RadScan drops it. A channel name can be up to 64
+characters.</p>
+
+<table>
+<thead><tr><th scope="col">Mode in the file</th><th scope="col">What RadScan does</th></tr></thead>
+<tbody>
+<tr><td>FM, NFM, AM, Auto, or blank</td><td>Adds it to the band's group, such as 2m or 70cm.</td></tr>
+<tr><td>DMR or DIG</td><td>Adds it to a group such as "70cm DMR", if you've turned on This Scanner Has the DMR
+Upgrade (Uniden's DMR upgrade). Otherwise skips it.</td></tr>
+<tr><td>P25</td><td>Adds it to a group such as "70cm P25".</td></tr>
+<tr><td>DV (D-STAR) or DN (System Fusion)</td><td>Skips it: the scanner can't decode them.</td></tr>
+</tbody>
+</table>
+
+<h3>Importing it in RadScan</h3>
+<ol>
+<li>On the Scanner tab, tap the star (Favorites), then <strong>Ham Repeaters</strong>. The first time, tap
+<strong>Set Up Ham Repeaters</strong>.</li>
+<li>Tap <strong>Choose a CHIRP File…</strong> and pick the file (see <a href="#device">the next section</a> for where
+to keep it).</li>
+<li>Check what will be added and updated. Rows RadScan can't use are listed under <strong>Not used</strong>, each
+with its reason: no frequency, not in a ham band the scanner covers, a mode it can't decode, or the same frequency
+as an earlier row in that group.</li>
+<li>Tap <strong>Update the Scanner</strong>, and keep RadScan open until it's done.</li>
+</ol>
+<ul>
+<li>Everything goes into one favorites list, <strong>Ham Repeaters</strong>, in a group for each band. Importing
+another file adds and updates; it <strong>removes nothing</strong> unless you turn on Also Remove Repeaters Not in
+This File, which asks first and says how many.</li>
+<li>The scanner needs to be scanning the <strong>Ham</strong> service type for the list to play. If it isn't,
+RadScan offers Scan the Ham Service Type.</li>
+<li>Up to 10 changes go through the scanner's menus, about 6 seconds each. More than that go over FTP in about a
+minute if the Writable account is set up, or through the menus if not (100 repeaters take about 10 minutes that
+way).</li>
+</ul>
+
+<h2 id="device">Getting a CHIRP file onto your device</h2>
+<p>RadScan opens the file from your device's own file picker when you tap Choose a CHIRP File…, so the file just has
+to be somewhere that picker can see.</p>
+<div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
+<ul>
+<li><strong>Download it on the iPhone or iPad.</strong> Export from RepeaterBook in Safari, and the file goes to your
+Downloads folder (in the Files app, iCloud Drive › Downloads or On My iPhone › Downloads). In RadScan's picker, it's
+under Recents or Browse.</li>
+<li><strong>From a Mac or PC, through iCloud Drive.</strong> Put the file in iCloud Drive (in the Finder on a Mac, or at
+icloud.com or with iCloud for Windows). A moment later it's in the picker under Browse › iCloud Drive.</li>
+<li><strong>AirDrop it, or email it to yourself,</strong> then save it to Files (in Mail, touch and hold the
+attachment and choose Save to Files). RadScan can't open a file handed to it from another app or the Share sheet:
+it has to be in Files first.</li>
+<li><strong>Google Drive, Dropbox or OneDrive:</strong> with the service's app installed, it shows in the picker under
+Browse › Locations.</li>
+<li><strong>On a Mac,</strong> the picker is a Finder window: choose the file in Downloads or wherever you saved
+it.</li>
+</ul>
+</div>
+<div class="plat only-android" data-label="Android">
+<ul>
+<li><strong>Download it on the phone or tablet.</strong> Export from RepeaterBook in Chrome or another browser, and the
+file goes to Downloads. In RadScan's picker, it's under Recent or Downloads.</li>
+<li><strong>From a computer, through Google Drive.</strong> Upload the file at drive.google.com. In the picker, open
+the menu (☰) and choose Drive.</li>
+<li><strong>By USB cable.</strong> Connect the device to a computer, choose File transfer on the device, and copy the
+file into its Download folder.</li>
+<li><strong>Email it to yourself,</strong> and download the attachment: it goes to Downloads.</li>
+<li><strong>A USB stick</strong> plugged into the device shows in the picker too.</li>
+</ul>
+<p>There's no "Open with RadScan" from a browser or Files: download the file first, then choose it from inside
+RadScan.</p>
+</div>
+
+<h2 id="missing">When something's missing from the map</h2>
+<ul>
+<li><strong>The map says it needs the scanner's FTP server.</strong> Set up the Read Only account: <a
+href="#ftp">Enabling FTP access</a>.</li>
+<li><strong>The map is empty, even with FTP set up.</strong> The map shows the sites and departments in your
+scanner's favorites lists, not the full database. A scanner that only scans Uniden's built-in database, with no
+favorites lists of its own, has nothing to put on it. Build a favorites list from the database (in Sentinel, for
+example), and the map fills in.</li>
+<li><strong>A site or department isn't there.</strong> Its favorites entry has no location (common for ones made by
+hand: add one in Sentinel). Or it's outside the scanner's range, or covers the whole country or an area far from the
+rest of your favorites, as CB and FRS/GMRS do; those are hidden at first so the map stays on your area. To
+show them, tap the map's filter button and turn off Only What's in Range, or turn on Nationwide and Far Away.</li>
+<li><strong>A repeater isn't there.</strong> Its name doesn't start with a callsign, it isn't in the Ham service
+type, or neither its town nor its callsign could be found. RadScan tries again a day later.</li>
+<li><strong>The map is centered in the wrong place.</strong> The scanner's location sets it: use Move Scanner Here,
+and set the range in the same card.</li>
+<li><strong>You changed your favorites in Sentinel.</strong> RadScan reads them again by itself when the scanner's
+favorites change. To read them right away, tap the map's filter button and choose Read Again from the
+Scanner.</li>
+</ul>
+<p>Still stuck? Write to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>, or see the <a
+href="support.html" data-android="support-android.html">support page</a>.</p>
+
+<nav class="more-guides" aria-labelledby="more-guides">
+<h2 id="more-guides">More guides</h2>
+<ul>
+<li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
+Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
+and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
+<li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and
+Range</strong><span>How the scanner decides what's near enough to scan.</span></a></li>
+</ul>
+</nav>
+
+<footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
+Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
+with. CHIRP and RepeaterBook are independent projects, named only to say where repeater files come from.
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>
