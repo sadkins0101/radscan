@@ -28,6 +28,13 @@ main { width: min(720px, 100% - 32px); margin: 0 auto; padding: 48px 0 80px; }
 main::before { content: ""; display: block; width: 44px; height: 44px; margin-bottom: 28px; border-radius: 10px;
   background: url("img/icon-128.png") center / cover no-repeat; }
 
+/* On the guides (main.guide) the icon is a link to the front page instead: a real element, since a ::before can't be
+   a link. Same size and place. */
+main.guide::before { display: none; }
+.home-link { display: block; width: 44px; height: 44px; margin-bottom: 28px; border-radius: 10px; overflow: hidden; }
+.home-link img { display: block; width: 100%; height: 100%; }
+.home-link:hover { opacity: .85; }
+
 h1 { margin: 0 0 12px; font-weight: 800; font-stretch: 125%; font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.04;
   letter-spacing: -.02em; text-wrap: balance; }
 /* Each section opens on a hairline with a short orange tick at its left end: the front page's tuning cursor. */
