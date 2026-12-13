@@ -84,6 +84,11 @@ html.js .platform { display: inline-flex; }
   font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 /* An aside: a tip or a bit of background, set apart from the steps. */
 .tip { margin: 16px 0 18px; padding: 16px 18px 2px; border-radius: 4px; background: rgba(127, 127, 127, .08); }
+/* A screenshot in a guide: an app screen, cropped to the part being described, never wider than it reads well. */
+.shot { margin: 18px 0 22px; }
+.shot img { display: block; width: 100%; max-width: var(--w, 420px); height: auto; border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line); }
+.shot figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .toc ol { margin: 0; padding: 16px 18px 6px 40px; border: 1px solid var(--line); border-radius: 4px; }
 .toc li { margin-bottom: 10px; }
 /* The other guides, at the end of each one (the guides have no top bar). */
@@ -98,3 +103,17 @@ html.js .platform { display: inline-flex; }
 footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--muted); }
 footer a { color: var(--muted); }
 footer a:hover { color: var(--text); }
+
+/* The question pages (sds200-iphone.html and the like): the answer first, then steps, then where to get the app.
+   The App Store badge is Apple's, unaltered (img/app-store-badge.svg), once per page. */
+.answer { font-size: 1.12em; line-height: 1.55; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 20px 0 8px; }
+.get .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
+.get .store-badge img { height: 54px; width: auto; }
+.get .soon { color: var(--muted); font-size: 15px; }
+/* Two screenshots side by side, one under the other on a narrow screen. */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 600px;
+  margin: 18px 0 22px; }
+.shots .shot { margin: 0; }
+/* Model numbers (IC-705) never break at their hyphen. */
+.nw { white-space: nowrap; }
