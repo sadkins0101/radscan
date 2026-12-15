@@ -228,6 +228,31 @@ p { margin: 0; }
 }
 @keyframes brighten { from { color: #3a3d45; } to { color: var(--text); } }
 
+/* By design: the scanner's front panel beside RadScan. One screen tall. */
+.face { padding: clamp(88px, 11.5vh, 124px) 0 clamp(44px, 6vh, 88px); overflow-x: clip; }
+.face-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4.5vw, 80px); align-items: stretch; }
+.face-left { display: flex; flex-direction: column; }
+.face-left .h2 { max-width: none; font-size: clamp(2.1rem, 3.45vw, 3.6rem); }
+.face-left .body { margin-top: 20px; max-width: 62ch; text-wrap: pretty; font-size: clamp(1.02rem, 1.22vw, 1.2rem); }
+.face-left .nb { white-space: nowrap; }
+.face-say { margin-bottom: clamp(20px, 3vh, 32px); text-align: center; color: var(--text); font-weight: 800; font-size: clamp(1.08rem, 1.32vw, 1.36rem); line-height: 1.35; }
+.panel-shot { position: relative; margin: auto; width: min(100%, clamp(360px, 41vw, 640px)); isolation: isolate; }
+.panel-shot::before { content: ""; position: absolute; inset: -14% -8%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(166, 172, 190, .30), rgba(166, 172, 190, .10) 55%, rgba(8, 9, 12, 0)); }
+.panel-shot img { width: 100%; }
+.face-cap { margin-top: 18px; text-align: center; font: 500 12px/1.4 var(--mono); font-stretch: 87.5%; color: var(--muted); }
+.face-cap.ours { color: var(--orange); }
+.face-phones { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2vw, 32px); }
+.face-phones .phone { --pw: clamp(200px, min(22vw, 32.5vh), 340px); }
+.face-phones .phone + .phone { --pw: clamp(178px, min(19vw, 28.5vh), 298px); }
+@media (max-width: 960px) {
+  .face-grid { grid-template-columns: 1fr; gap: 44px; }
+  .face-left .h2 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+  .panel-shot { margin-top: 36px; width: min(84%, 520px); }
+  .face-phones .phone { --pw: min(280px, 47vw); }
+  .face-phones .phone + .phone { --pw: min(244px, 39vw); }
+}
+
 /* Features: a horizontal band. Pinned and scrubbed on wide screens; a swipeable row otherwise. */
 .features { padding-top: clamp(40px, 6vh, 80px); }
 .feat-head { padding-bottom: clamp(36px, 6vh, 64px); }
@@ -451,6 +476,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   .statement .big { font-size: 11.2vw; }
   .statement .just { font-size: .5em; margin-left: 0; }
   .statement .body { margin-left: 0; }
+  .face-left br { display: none; }
   .wf-stage .phone { display: none; }
   .wf-sec { padding-bottom: 96px; }
   .stage .phone { --pw: min(200px, 42vw); }
@@ -559,6 +585,33 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     </div>
   </section>
 
+  <section class="by-design" id="features">
+    <div class="face">
+      <div class="wrap">
+        <div class="face-grid">
+          <div class="face-left">
+            <h2 class="display h2 reveal">Designed around you, <br>not the front panel.</h2>
+            <p class="body reveal" style="--d:1">We kept what works, and everything else was rethought and optimized for the screen in your hand. We also added what was missing: a live map of what's on the air, <span class="nb">on-device</span> noise reduction and an equalizer. And recording takes one tap.</p>
+            <figure class="panel-shot reveal"><img src="img/sds200.webp" width="1180" height="630" loading="lazy" alt="The front panel of a Uniden SDS200: its display shows the system, department and channel, with a soft key under it for each.">
+            <figcaption class="face-cap">The SDS200's front panel</figcaption></figure>
+          </div>
+          <div class="face-right">
+            <p class="face-say reveal">RadScan doesn't look like the SDS200, and that's by design.</p>
+            <div class="reveal" style="--d:1">
+          <div class="face-phones">
+            <figure class="phone only-ios"><img src="img/iphone-10-scanner.webp" width="780" height="1696" loading="lazy" alt="RadScan's Scanner tab on iPhone: Sheriff Dispatch on the air, with its system and department above it and System, Dept and Channel hold keys below."></figure>
+            <figure class="phone only-ios"><img src="img/iphone-07-favorites.webp" width="780" height="1696" loading="lazy" alt="Favorites in RadScan: scan profiles and favorites lists with their on and off switches."></figure>
+            <figure class="phone only-android"><img src="img/android-01-listening.webp" width="780" height="1751" loading="lazy" alt="RadScan's Scanner tab on an Android phone: Police Dispatch on the air, with its system and department above it and System, Dept and Channel hold keys below."></figure>
+            <figure class="phone only-android"><img src="img/android-07-favorites.webp" width="780" height="1751" loading="lazy" alt="Favorites in RadScan for Android: scan profiles and favorites lists with their on and off switches."></figure>
+          </div>
+            <p class="face-cap ours">The same scanner in RadScan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="statement">
     <div class="wrap">
       <p class="big display"><span class="ph">Pay once.</span> <span class="ph">Keep it.</span> <span class="ph">Use all of it.</span> <span class="just">Every feature, one price, for good.</span></p>
@@ -566,10 +619,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     </div>
   </section>
 
-  <section class="features" id="features">
-    <div class="wrap feat-head">
-      <h2 class="display h2 reveal">Run your scanner from the couch.</h2>
-    </div>
+  <section class="features">
     <div class="band" id="band">
       <div class="ruler">
         <div class="ticks" aria-hidden="true"></div>
@@ -598,8 +648,8 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
             <h3 class="display">Every key you reach for.</h3>
             <p>Hold on a system, department or channel. Skip, avoid, step back and forward. Set volume and squelch. Switch favorites lists, or change everything at once with scan profiles.</p>
           </div>
-          <figure class="phone only-ios"><img src="img/iphone-07-favorites.webp" width="780" height="1696" loading="lazy" alt="Favorites in RadScan: scan profiles and favorites lists with their on and off switches."></figure>
-          <figure class="phone only-android"><img src="img/android-07-favorites.webp" width="780" height="1751" loading="lazy" alt="Favorites in RadScan for Android: scan profiles and favorites lists with their on and off switches."></figure>
+          <figure class="phone only-ios"><img src="img/iphone-11-service-types.webp" width="780" height="1695" loading="lazy" alt="Choosing service types in a RadScan scan profile: each one, from Fire Dispatch to Corrections, is a switch."></figure>
+          <figure class="phone only-android"><img src="img/android-08-service-types.webp" width="780" height="1751" loading="lazy" alt="Choosing service types in a RadScan scan profile on Android: each one, from Law Dispatch to Corrections, is a switch."></figure>
         </article>
         <article class="ch">
           <div>
