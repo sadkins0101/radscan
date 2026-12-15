@@ -90,7 +90,7 @@ or connect: tap Allow. Earlier versions of Android don't ask. If you said no, al
 Apps › RadScan › Permissions</strong>. When a search comes up empty, <strong>Open RadScan Settings</strong> takes you
 there.</p>
 </div>
-<p>Next, RadScan offers to set up the scanner's FTP server. It's optional, but the map needs it: <a
+<p>Next, RadScan offers to set up the scanner's FTP server. It's recommended: the map needs it, and RadScan works best with it: <a
 href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">here's how</a>. Or choose Not Now and come
 back to it later.</p>
 
@@ -160,7 +160,7 @@ scanner's audio port can leave it silent until it restarts.</p>
 packet. The search sends to every address on your device's own subnet.</td></tr>
 <tr><td><strong>Audio</strong></td><td>RTSP on TCP port 554 to start and stop it. The audio itself comes back as RTP
 over UDP (G.711 µ-law, 8 kHz mono) to a port your device names when it asks.</td></tr>
-<tr><td><strong>FTP</strong> (optional, for the map, backups and big changes)</td><td>TCP port 21 unless you change
+<tr><td><strong>FTP</strong> (recommended, for the map, switched-off lists, backups and big changes)</td><td>TCP port 21 unless you change
 it, with passive-mode data connections.</td></tr>
 <tr><td><strong>RadScan to RadScan</strong> (who's listening, taking over)</td><td>Bonjour, service
 <code>_radscan._tcp</code>.</td></tr>
@@ -172,6 +172,8 @@ and the router in between has no idea where that port lives.</p>
 <nav class="more-guides" aria-labelledby="more-guides">
 <h2 id="more-guides">More guides</h2>
 <ul>
+<li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
+Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
 and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
 <li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and

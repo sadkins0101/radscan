@@ -35,11 +35,13 @@ frequency.</p>
 <ol>
 <li><a href="#structure">How the SDS200 organizes things</a></li>
 <li><a href="#favorites">The Favorites screen</a></li>
+<li><a href="#switched-off">Switching lists off</a></li>
+<li><a href="#no-lists">No favorites lists yet?</a></li>
 <li><a href="#profiles">Scan profiles: everything at once</a></li>
 <li><a href="#packs">Channel packs: whole sets in one go</a></li>
 <li><a href="#saved">Saved Frequencies</a></li>
 <li><a href="#service-types">Service types, the quiet filter</a></li>
-<li><a href="#sentinel">Using Sentinel too</a></li>
+<li><a href="#changes">When your lists change</a></li>
 </ol>
 </nav>
 
@@ -47,6 +49,8 @@ frequency.</p>
 <p>Everything you've chosen to scan lives in <strong>favorites lists</strong>, up to 256 of them. Each holds
 <strong>systems</strong>, which hold <strong>departments</strong> (and, on trunked systems, <strong>sites</strong>),
 which hold the <strong>channels</strong> or <strong>talkgroups</strong> you actually hear.</p>
+<p>A scanner with no favorites lists at all scans its <strong>full database</strong> instead: everything near its
+location. That's <a href="#no-lists">a story of its own</a>.</p>
 <p>Whether something is scanned then depends on a stack of switches:</p>
 <ul>
 <li><strong>The list is on.</strong> Lists can have a <strong>quick key</strong> (00 to 99, like the bank keys on
@@ -72,6 +76,12 @@ takes a second or two.</li>
 level. The channel the scanner is on is marked <strong>Scanner is here</strong>, or <strong>Held here</strong>.</li>
 <li><strong>Pull down</strong> to read the lists again from the scanner.</li>
 </ul>
+<figure class="shot" style="--w: 360px"><img src="img/guide-favorites-screen.webp" width="720" height="1239"
+loading="lazy" alt="RadScan's Favorites: four scan profiles with Everyday ticked, then three favorites lists with their
+switches and quick keys 1 to 3."><figcaption>Favorites on an iPhone, with the Virtual Scanner's lists: scan profiles on
+top, then each list's switch and quick key.</figcaption></figure>
+<p>No lists on the scanner? Then you'll find a <strong>No Favorites Lists on the Scanner</strong> card where they'd
+be: <a href="#no-lists">see below</a>.</p>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
 <ul>
 <li><strong>Swipe right</strong> on a system, department or channel to <strong>Hold</strong> on it.</li>
@@ -99,6 +109,48 @@ meanwhile so you don't have to listen to the key beeps.</p>
 free quick key, switched on.</p>
 </div>
 
+<h2 id="switched-off">Switching lists off</h2>
+<p>A list you switch off stays on the scanner, ready for when you want it back.</p>
+<h3>Seeing what's in it</h3>
+<ul>
+<li><strong>A list with a quick key</strong> opens in Favorites as it always does, on or off.</li>
+<li><strong>A list without one,</strong> or one taken off in the scanner's own Select Lists to Monitor menu, keeps its
+contents to itself until it's on again. With a <a href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">Read Only FTP login</a>
+set up, RadScan reads the list's file instead, so you can look through its systems, departments and channels while the
+scanner keeps scanning. Switch the list on to change anything in it.</li>
+</ul>
+<h3>Switching off the last one</h3>
+<p>If it's the only list the scanner is scanning, RadScan asks <strong>Scan the Full Database Instead?</strong>, so
+there's always something to hear:</p>
+<ul>
+<li><strong>Scan the Full Database</strong> has the scanner scan every system near its location, within its range. It
+takes the scanner about a minute and a half to load, and it's quiet meanwhile. Then your list is switched off.</li>
+<li><strong>Switch Off Anyway</strong> only switches the list off. Favorites then shows <strong>Nothing to Scan</strong>,
+with a <strong>Scan the Full Database</strong> button, until you switch on a list.</li>
+<li><strong>Cancel</strong> leaves everything as it was.</li>
+</ul>
+<p>Removing a <a href="#packs">channel pack</a> asks the same way, when its list is the only one being scanned.</p>
+
+<h2 id="no-lists">No favorites lists yet?</h2>
+<p>Out of the box, many SDS200s have no favorites lists and scan their <strong>full database</strong>: every system near
+the scanner's location, within its range. RadScan's Favorites screen says so, on a card headed <strong>No Favorites
+Lists on the Scanner</strong>, and offers a way out:</p>
+<ul>
+<li><strong>Make a List of What's Near Me.</strong> The scanner copies every system within 10 miles of it from its
+database into a new list, <strong>Near Me</strong>, and scans that instead. If your range is wider, it's set to 10 miles
+for the copy, then put back.</li>
+<li><strong>It takes the scanner about 5 minutes,</strong> and it goes quiet meanwhile: no audio, and no answer to
+RadScan until it's done. That's the scanner's own limit, not RadScan's. Keep RadScan open; a wait screen shows how
+it's going, with a few tips to pass the time.</li>
+<li><strong>If RadScan is closed or your device sleeps</strong> partway, the scanner finishes the copy but doesn't go
+back to scanning. RadScan finishes the job the next time it connects (Finishing Your Favorites List).</li>
+<li><strong>Or start a list yourself</strong> with <a href="#packs">Channel Packs</a>, Ham Repeaters or <a
+href="#saved">Add to Saved Frequencies</a>, under Add to the Scanner.</li>
+</ul>
+<p>The whole story, from what still works on the full database to what to do if the copy is cut short, is in <a
+href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android">Starting with No Favorites
+Lists</a>.</p>
+
 <h2 id="profiles">Scan profiles: everything at once</h2>
 <p>On the scanner, going from "everything" to "just fire and EMS" means visiting a list of lists and a list of 39
 service types, one item at a time. A <strong>scan profile</strong> remembers which favorites lists are scanned, which
@@ -121,8 +173,12 @@ and pick them. They're grouped (Public Safety; Government and Utilities; Air, Ra
 Custom), each group with All and None.</li>
 <li>Tap <strong>Save</strong>.</li>
 </ol>
+<figure class="shot" style="--w: 360px"><img src="img/guide-scan-profile-editor.webp" width="720" height="900"
+loading="lazy" alt="A new scan profile named Storm Watch: Set Lists on, with two of three lists switched on, and Set
+Service Types on, starting with the Public Safety group and its None button."><figcaption>A new profile, Set Lists and
+Set Service Types both on. The service types carry on below, a group at a time.</figcaption></figure>
 <p>A profile that sets only lists leaves the service types alone, and vice versa. Lists added to the scanner later
-are left as they are.</p>
+are left as they are. On a scanner with no favorites lists, a profile still applies, and sets its service types.</p>
 <h3>Using them</h3>
 <ul>
 <li><strong>Tap a profile</strong> to switch to it. The one in use has a tick, and RadScan says what's being scanned
@@ -133,9 +189,8 @@ Now</strong>.</li>
 </ul>
 <div class="tip" data-label="Good to know">
 <p>Scan profiles are RadScan's, not the scanner's. They're kept on your device, separately for each scanner<span
-class="only-android">, and come back with Android's device backup</span>. They're not the same as the "profiles" in Uniden's Sentinel software, which are
-snapshots of the scanner's whole setup. Profiles find lists by name, so if you rename a list in Sentinel, edit the
-profiles that use it.</p>
+class="only-android">, and come back with Android's device backup</span>. Profiles find lists by name, so if you rename a
+list, edit the profiles that use it.</p>
 </div>
 
 <h2 id="packs">Channel packs: whole sets in one go</h2>
@@ -175,7 +230,7 @@ added to it by hand). <strong>Remove from the Scanner</strong> takes the whole l
 time.</li>
 </ul>
 <p>The packs are the channels that are the same everywhere. Local ones, like your airport's tower, aren't in them:
-add those with <a href="#saved">Saved Frequencies</a>, or from Sentinel. For ham repeaters, there's <a
+add those with <a href="#saved">Saved Frequencies</a>. For ham repeaters, there's <a
 href="sds200-map.html?ios#chirp" data-android="sds200-map.html?android#chirp">CHIRP import</a>.</p>
 
 <h2 id="saved">Saved Frequencies</h2>
@@ -189,6 +244,8 @@ VHF Low, Aircraft, VHF High, UHF, 800 MHz or 1.2 GHz.</li>
 <li>Give it a name, or leave it blank and it's named after its frequency.</li>
 <li>Pick a <strong>Service Type</strong>. If that type is switched off, RadScan offers <strong>Also Switch On</strong>
 it, so the scanner will actually stop there.</li>
+<li>Already saved it? RadScan says <strong>Already Saved</strong>, with the group and name it's under, and adds
+nothing.</li>
 </ul>
 
 <h2 id="service-types">Service types, the quiet filter</h2>
@@ -201,17 +258,18 @@ list is on, in range and not avoided, and still silent, its service type is the 
 <li>Channel packs, Ham Repeaters and Saved Frequencies switch on the types they need, or offer to.</li>
 </ul>
 
-<h2 id="sentinel">Using Sentinel too</h2>
-<p>Uniden's Sentinel software is still the place for big programming jobs: building lists from the RadioReference
-database, setting quick keys and Location Control. Use it as you always have. When the scanner's favorites change,
-RadScan notices and reads them again; pull down in Favorites to do it right away. The only thing to watch is <a
-href="#profiles">scan profiles</a>, which find lists by name.</p>
+<h2 id="changes">When your lists change</h2>
+<p>Changed your lists on the scanner, or with a computer? RadScan notices and reads them again. Pull down in Favorites to
+do it right away. If you renamed a list, edit the <a href="#profiles">scan profiles</a> that use it: they find lists by
+name.</p>
 
 <nav class="more-guides" aria-labelledby="more-guides">
 <h2 id="more-guides">More guides</h2>
 <ul>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
+Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and
 Range</strong><span>How the scanner decides what's near enough to scan.</span></a></li>
 <li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP

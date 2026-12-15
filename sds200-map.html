@@ -44,12 +44,13 @@ A little setup, and you're watching the band.</p>
 <p>The map (Site › Map) shows three kinds of things, and each gets its place a different way.</p>
 <ul>
 <li><strong>Your sites and departments.</strong> The map shows the sites and departments in your scanner's
-<strong>favorites lists</strong>, not the full database. When favorites lists are programmed from the RadioReference database
-(with Uniden's Sentinel software, for example), each trunked site and each department comes with a location: a center
+<strong>favorites lists</strong>, not the full database. When a list comes from the RadioReference database, as Near Me
+does, each trunked site and each department comes with a location: a center
 and a range in miles, or an area of rectangles. That location lives only in the favorites files on the scanner's
 memory card. The scanner doesn't report it over the network connection RadScan uses for control and audio, so
 RadScan reads those files over the scanner's own <strong>FTP server</strong>. That's the one thing the map can't do
-without.</li>
+without. A scanner with no favorites lists, scanning its full database, has nothing to put here yet: <a
+href="#no-lists">see below</a>.</li>
 <li><strong>Ham repeaters.</strong> The favorites files keep no location for a single channel, so RadScan places a
 repeater by its name: a callsign first, then the town. It looks up the town<span class="only-ios"> with Apple
 Maps</span><span class="only-android"> with your device's geocoding service</span> and, if there's no town, the
@@ -67,15 +68,17 @@ scanner's range; gray is outside it.</p>
 <h2 id="ftp">Enabling FTP access on your SDS200</h2>
 <p>FTP is older than the web and about as fancy as it sounds, but it's how the SDS200 lets programs on your network
 read and write the files on its memory card, with user names and passwords you set on the scanner. RadScan uses it
-for a handful of things, and everything else works without it.</p>
+for a handful of things, and everything else works without it. It works best with it, though: set up at least the Read Only
+account, and the Writable one too for big changes in about a minute and for putting a backup back.</p>
 
 <h3>What it's for</h3>
 <table>
 <thead><tr><th scope="col">The scanner's account</th><th scope="col">What it lets RadScan do</th></tr></thead>
 <tbody>
-<tr><td><strong>Read Only</strong><br>needed for the map</td><td>Place your sites and departments on the map. Back up your
-favorites and the scanner's settings. Show channel names and marks on the waterfall.</td></tr>
-<tr><td><strong>Writable</strong><br>optional</td><td>Send a big change (more than 10 channels, from a CHIRP file or
+<tr><td><strong>Read Only</strong><br>recommended</td><td>Place your sites and departments on the map. Show what's in a
+favorites list that's switched off. Back up your favorites and the scanner's settings. Show channel names and marks on
+the waterfall. The scanner keeps scanning all the while.</td></tr>
+<tr><td><strong>Writable</strong><br>recommended too</td><td>Send a big change (more than 10 channels, from a CHIRP file or
 a channel pack) in about a minute, instead of about 6 seconds a channel through the scanner's menus. Put a backup of
 your favorites back on the scanner (Restore Favorites).</td></tr>
 </tbody>
@@ -89,7 +92,7 @@ and recordings.</p>
 <li><strong>Reading</strong> (Read Only account): RadScan reads the <code>favorites_lists</code> folder (in
 <code>BCDx36HP</code> on the scanner's memory card), that is <code>f_list.cfg</code> and the <code>f_*.hpd</code>
 files. It reads them when it connects, whenever the scanner's
-favorites change (after you edit them in Sentinel, for example), and after RadScan programs the scanner. A backup
+favorites change (after you edit them on a computer, for example), and after RadScan programs the scanner. A backup
 also takes the scanner's settings files. The scanner keeps scanning while it's read. RadScan never deletes or
 renames anything on the card.</li>
 <li><strong>Writing</strong> (Writable account): RadScan backs up all your favorites first (no backup, no write),
@@ -116,13 +119,13 @@ next.</li>
 <h3>Step 2: in RadScan</h3>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
 <ol>
-<li>Go to <strong>Settings › Scanners</strong>, tap <strong>ⓘ</strong> beside your scanner, and under Advanced,
-tap <strong>Scanner FTP</strong>. The map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does
+<li>Go to <strong>Settings › Scanners</strong>, tap <strong>ⓘ</strong> beside your scanner, and under
+<strong>Scanner FTP and backups</strong>, tap <strong>Scanner FTP</strong>. The map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does
 RadScan right after you add a scanner.</li>
 <li>Under <strong>Read Only account</strong>, enter the scanner's <strong>User Name</strong> and
 <strong>Password</strong>. Leave <strong>Port</strong> at 21 unless you've changed it. Tap <strong>Save and
 Test</strong>.</li>
-<li>Optional: do the same under <strong>Writable account</strong>. Testing it puts the scanner in FTP mode, so it
+<li>Do the same under <strong>Writable account</strong>, if you set one. Testing it puts the scanner in FTP mode, so it
 stops scanning for about half a minute, as writing does.</li>
 </ol>
 <p>A login is kept once its test passes. Scanner FTP then says Read Only or Read and Write. The passwords are
@@ -130,20 +133,20 @@ kept in your device's Keychain and used only to reach your scanner.</p>
 </div>
 <div class="plat only-android" data-label="Android">
 <ol>
-<li>Go to <strong>Settings › Scanners</strong>, tap your scanner's pencil, then <strong>Scanner FTP</strong>. The
-map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does RadScan right after you add a
+<li>Go to <strong>Settings › Scanners</strong>, tap your scanner's pencil, and under <strong>Scanner FTP
+and backups</strong>, tap <strong>Scanner FTP</strong>. The map's <strong>Set Up Scanner FTP</strong> goes to the same place, and so does RadScan right after you add a
 scanner.</li>
 <li>Under <strong>Read Only account</strong>, enter the scanner's <strong>User Name</strong> and
 <strong>Password</strong>. Leave <strong>Port</strong> at 21 unless you've changed it. Tap <strong>Save and
 Test</strong>.</li>
-<li>Optional: do the same under <strong>Writable account</strong>. Testing it puts the scanner in FTP mode, so it
+<li>Do the same under <strong>Writable account</strong>, if you set one. Testing it puts the scanner in FTP mode, so it
 stops scanning for about half a minute, as writing does.</li>
 </ol>
 <p>The passwords stay on this device, encrypted with a key kept in the Android Keystore. They aren't in your
 device's backup, so on a new phone or tablet, enter them again.</p>
 </div>
 <p>FTP isn't encrypted, so use it on your own network. Only one program can use the scanner's FTP server at a time:
-if you use ProScan or another FTP program with the scanner, close it while RadScan reads or writes.</p>
+if you use another FTP program with the scanner, close it while RadScan reads or writes.</p>
 
 <h3>If the test fails</h3>
 <table>
@@ -155,12 +158,14 @@ port is the scanner's (21 unless changed), and the scanner's address in RadScan 
 Writable account needs a user name of its own.</td></tr>
 <tr><td>The scanner's FTP server is busy with another connection.</td><td>Another program is using the FTP server.
 Close it, or wait a moment and try again.</td></tr>
-<tr><td>No favorites files on the scanner's FTP server (favorites_lists).</td><td>The scanner's memory card has no
-favorites lists yet. Program at least one (with Sentinel, for example).</td></tr>
 <tr><td>The scanner's FTP server stopped answering.</td><td>The network dropped or the scanner restarted. Try
 again.</td></tr>
 </tbody>
 </table>
+
+<p>A scanner with no favorites lists passes the test too. The Read Only login says "Logged in. The scanner has no
+favorites lists yet. The map shows what's in favorites lists, not the full database." The login is kept, ready for
+when there's a list.</p>
 
 <h2 id="chirp">Importing CHIRP files</h2>
 <h3>What a CHIRP file is</h3>
@@ -227,6 +232,10 @@ with its reason: no frequency, not in a ham band the scanner covers, a mode it c
 as an earlier row in that group.</li>
 <li>Tap <strong>Update the Scanner</strong>, and keep RadScan open until it's done.</li>
 </ol>
+<figure class="shot" style="--w: 360px"><img src="img/guide-chirp-review.webp" width="720" height="895" loading="lazy"
+alt="The Ham Repeaters review: two 70cm repeaters marked New, then five rows under Not used, each with its reason:
+D-STAR, System Fusion, the same frequency as an earlier row, no frequency, and CW."><figcaption>The review before
+Update the Scanner, from a made-up file: what's new, and what's not used and why.</figcaption></figure>
 <ul>
 <li>Everything goes into one favorites list, <strong>Ham Repeaters</strong>, in a group for each band. Importing
 another file adds and updates; it <strong>removes nothing</strong> unless you turn on Also Remove Repeaters Not in
@@ -276,19 +285,24 @@ RadScan.</p>
 <ul>
 <li><strong>The map says it needs the scanner's FTP server.</strong> Set up the Read Only account: <a
 href="#ftp">Enabling FTP access</a>.</li>
-<li><strong>The map is empty, even with FTP set up.</strong> The map shows the sites and departments in your
-scanner's favorites lists, not the full database. A scanner that only scans Uniden's built-in database, with no
-favorites lists of its own, has nothing to put on it. Build a favorites list from the database (in Sentinel, for
-example), and the map fills in.</li>
+<li id="no-lists"><strong>The map is empty, and says No Favorites Lists on the Scanner.</strong> The map shows the
+sites and departments in your scanner's favorites lists, not the full database. A scanner with no favorites lists of
+its own scans its full database, and has nothing to put on the map. The scanner's location and range are still there,
+with Move Scanner Here. To get a list, tap <strong>Make a List of What's Near Me</strong> under Favorites: the scanner
+copies every system within 10 miles into a new list, Near Me, in about 5 minutes. With the Read Only account set up,
+the map fills in. More in <a
+href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android">Starting with No Favorites
+Lists</a>.</li>
 <li><strong>A site or department isn't there.</strong> Its favorites entry has no location (common for ones made by
-hand: add one in Sentinel). Or it's outside the scanner's range, or covers the whole country or an area far from the
+hand). To add one to a department, on the scanner: <strong>Menu › Manage Favorites</strong>, down to the department, then
+<strong>Set Location Information</strong>. Or it's outside the scanner's range, or covers the whole country or an area far from the
 rest of your favorites, as CB and FRS/GMRS do; those are hidden at first so the map stays on your area. To
 show them, tap the map's filter button and turn off Only What's in Range, or turn on Nationwide and Far Away.</li>
 <li><strong>A repeater isn't there.</strong> Its name doesn't start with a callsign, it isn't in the Ham service
 type, or neither its town nor its callsign could be found. RadScan tries again a day later.</li>
 <li><strong>The map is centered in the wrong place.</strong> The scanner's location sets it: use Move Scanner Here,
 and set the range in the same card.</li>
-<li><strong>You changed your favorites in Sentinel.</strong> RadScan reads them again by itself when the scanner's
+<li><strong>You changed your favorites on a computer.</strong> RadScan reads them again by itself when the scanner's
 favorites change. To read them right away, tap the map's filter button and choose Read Again from the
 Scanner.</li>
 </ul>
@@ -300,6 +314,8 @@ href="support.html" data-android="support-android.html">support page</a>.</p>
 <ul>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
+Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
 and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
 <li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and

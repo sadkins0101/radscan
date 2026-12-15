@@ -46,6 +46,10 @@ fire department gets a city-sized one.</p>
 <p>The scanner has a circle of its own: its <strong>location</strong>, and a <strong>range</strong> around it in
 miles. It scans whatever overlaps that circle, and skips the rest. Move the scanner's location and a different set of
 systems lights up, which is wonderful in a car with a GPS receiver and baffling at home when the location is wrong.</p>
+<p>A scanner with no favorites lists, scanning its full database, works the same way, only more so: its location and
+range are all that decide what it scans. The wider the range, the more it takes in (<a
+href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android">Starting with No Favorites
+Lists</a>).</p>
 <p>RadScan's map draws exactly this: the scanner's circle, with places inside it in blue and those outside it in
 gray. If you're wondering what the scanner thinks is "near", the map is the quickest way to see it (<a
 href="sds200-map.html?ios" data-android="sds200-map.html?android">the map guide</a> covers setting it up).</p>
@@ -104,6 +108,12 @@ wanted waits its turn.</li>
 </ul>
 <p>Missing something you expect? Widen it. Hearing too much from too far? Narrow it. The map shows the change right
 away.</p>
+<div class="tip" data-label="Good to know">
+<p><strong>Make a List of What's Near Me</strong>, for a scanner with no favorites lists, copies what's within 10
+miles of the scanner into a new list. If your range is wider, it's set to 10 miles for the copy, then put back. If the copy is
+cut short, RadScan puts the range back the next time it connects, unless you've changed it since. Set the scanner's
+location before you start: the copy is made around it.</p>
+</div>
 
 <h2 id="location-control">Location Control: lists that ignore all this</h2>
 <p>Each favorites list has a <strong>Use Location Control</strong> setting, and everything above applies only to lists
@@ -111,18 +121,20 @@ that use it. With it off, everything in the list is scanned wherever the scanner
 channels you always want, location or not.</p>
 <ul>
 <li><strong>On the scanner,</strong> a new list starts with it off. It's under <strong>Menu › Manage Favorites ›</strong>
-the list <strong>› Use Location Control</strong>, or in the list's settings in Sentinel.</li>
+the list <strong>› Use Location Control</strong>.</li>
 <li><strong>In RadScan,</strong> tap a place on the map and its card says which list it's in, and whether that list
-uses Location Control. RadScan shows the setting but leaves changing it to the scanner and Sentinel.</li>
+uses Location Control.</li>
 </ul>
 <p>So if moving the scanner changes nothing, check this first: a list with Location Control off doesn't care where the
 scanner is.</p>
 
 <h2 id="quiet">Why isn't it scanning that?</h2>
 <p>When a channel you expect stays quiet (or the scanner says <strong>Nothing to Scan</strong>), it's almost always
-one of these. Check them in order:</p>
+one of these. Check them in order. (No favorites lists on the scanner? Then it's on its full database, and only the
+service type, the range and avoids apply.)</p>
 <ol>
-<li><strong>Its favorites list is switched on.</strong> In RadScan, that's the list's switch under the star (☆).</li>
+<li><strong>Its favorites list is switched on.</strong> In RadScan, that's the list's switch under the star (☆). With
+nothing switched on at all, Favorites says <strong>Nothing to Scan</strong> and offers the full database.</li>
 <li><strong>Its service type is on.</strong> Every channel has one (Law Dispatch, Fire-Tac, Ham, Railroad…), and the
 scanner skips channels whose service type is off. Out of the box, only five are on: Law Dispatch, Fire Dispatch,
 EMS Dispatch, Multi-Dispatch and Custom 1. Plenty of "why can't I hear it" comes down to this. In RadScan, a scan
@@ -140,6 +152,8 @@ place's card on the map says so, and Favorites shows avoided items dimmed, marke
 <ul>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
+Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
 and Channel Packs</strong><span>What to scan, switched from one screen.</span></a></li>
 <li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP
