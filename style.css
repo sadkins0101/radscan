@@ -91,6 +91,7 @@ html.js .platform { display: inline-flex; }
 .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .toc ol { margin: 0; padding: 16px 18px 6px 40px; border: 1px solid var(--line); border-radius: 4px; }
 .toc li { margin-bottom: 10px; }
+.toc ol:has(li:nth-child(10)) { padding-left: 52px; } /* room for two digits */
 /* The other guides, at the end of each one (the guides have no top bar). */
 .more-guides ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .more-guides li { margin: 0; padding: 0; }

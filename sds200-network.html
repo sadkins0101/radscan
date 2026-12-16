@@ -32,17 +32,17 @@ nearly always something in the network, and this guide helps you find which part
 
 <nav class="toc" aria-label="On this page">
 <ol>
-<li><a href="#need">What you need</a></li>
-<li><a href="#add">Adding the scanner to RadScan</a></li>
-<li><a href="#address">When the scanner's address changes</a></li>
-<li><a href="#trouble">When RadScan can't find it</a></li>
-<li><a href="#several">More than one scanner</a></li>
-<li><a href="#away">Away from home</a></li>
-<li><a href="#ports">Under the hood: ports and protocols</a></li>
+<li><a href="#need">What You Need</a></li>
+<li><a href="#add">Add the Scanner to RadScan</a></li>
+<li><a href="#address">When the Scanner's Address Changes</a></li>
+<li><a href="#trouble">When RadScan Can't Find It</a></li>
+<li><a href="#several">More Than One Scanner</a></li>
+<li><a href="#away">Away from Home</a></li>
+<li><a href="#ports">Under the Hood: Ports and Protocols</a></li>
 </ol>
 </nav>
 
-<h2 id="need">What you need</h2>
+<h2 id="need">What You Need</h2>
 <ul>
 <li><strong>The scanner on your network by cable:</strong> from its Ethernet port to your router, or to a switch
 that's plugged into your router.</li>
@@ -57,7 +57,7 @@ network, or a second router (including a mesh unit set up as its own router) eac
 scanner's controls sometimes get through one of those. Its audio usually doesn't.</p>
 </div>
 
-<h2 id="add">Adding the scanner to RadScan</h2>
+<h2 id="add">Add the Scanner to RadScan</h2>
 <p>RadScan looks for the scanner only when you ask. It checks every address on your network ("are you an SDS200?")
 and lists whatever answers. It takes a few seconds.</p>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
@@ -90,11 +90,13 @@ or connect: tap Allow. Earlier versions of Android don't ask. If you said no, al
 Apps › RadScan › Permissions</strong>. When a search comes up empty, <strong>Open RadScan Settings</strong> takes you
 there.</p>
 </div>
-<p>Next, RadScan offers to set up the scanner's FTP server. It's recommended: the map needs it, and RadScan works best with it: <a
-href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">here's how</a>. Or choose Not Now and come
+<p>Next, RadScan offers to set up the scanner's FTP server. It's recommended: the map <span class="only-ios">and <a href="sds200-list-wizard.html">List
+Wizard</a> need</span><span class="only-android">needs</span> it, and RadScan works best with it. <span class="only-ios">Tap
+<strong>Set It Up for Me</strong> and RadScan does it in about a minute (<a href="sds200-map.html?ios#ftp">more about
+it</a>).</span><span class="only-android"><a href="sds200-map.html?android#ftp">Here's how</a>.</span> Or choose Not Now and come
 back to it later.</p>
 
-<h2 id="address">When the scanner's address changes</h2>
+<h2 id="address">When the Scanner's Address Changes</h2>
 <p>Your router lends the scanner its address, and now and then (after a power cut, say) it hands out a different one.
 RadScan remembers the scanner by its address, so it notices straight away.</p>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
@@ -113,7 +115,7 @@ settings this is usually called a <strong>DHCP reservation</strong> or <strong>s
 scanner from the list of devices, and save.</p>
 </div>
 
-<h2 id="trouble">When RadScan can't find it</h2>
+<h2 id="trouble">When RadScan Can't Find It</h2>
 <p>If the search says <strong>No scanner answered</strong>, or a saved scanner shows <strong>No answer from the
 scanner</strong>, go down this list:</p>
 <ol>
@@ -138,12 +140,12 @@ whether the device and the scanner are on different networks, whether the audio 
 another device has it. Some audio trouble isn't the network at all: the scanner plays to one listener at a time. See
 <a href="support.html" data-android="support-android.html">Support</a>.</p>
 
-<h2 id="several">More than one scanner</h2>
+<h2 id="several">More Than One Scanner</h2>
 <p>Save as many as you like. RadScan works with one at a time: switch in Settings › Scanners<span class="only-ios">,
 or from the menu on the Scanner tab's title</span>. The scanner you leave keeps scanning, and listening carries
 over to the new one.</p>
 
-<h2 id="away">Away from home</h2>
+<h2 id="away">Away from Home</h2>
 <p>RadScan is built for your own network, and listening from elsewhere isn't something it's set up or tested for.
 VPNs usually let commands through and stop the audio, for the reason under <a href="#ports">ports and
 protocols</a>.</p>
@@ -151,7 +153,7 @@ protocols</a>.</p>
 to it ends badly, and the internet is full of programs knocking on doors to see what answers. One knock on the
 scanner's audio port can leave it silent until it restarts.</p>
 
-<h2 id="ports">Under the hood: ports and protocols</h2>
+<h2 id="ports">Under the Hood: Ports and Protocols</h2>
 <p>For the network-minded, and for anyone setting up a firewall:</p>
 <table>
 <thead><tr><th scope="col">What</th><th scope="col">How</th></tr></thead>
@@ -160,7 +162,7 @@ scanner's audio port can leave it silent until it restarts.</p>
 packet. The search sends to every address on your device's own subnet.</td></tr>
 <tr><td><strong>Audio</strong></td><td>RTSP on TCP port 554 to start and stop it. The audio itself comes back as RTP
 over UDP (G.711 µ-law, 8 kHz mono) to a port your device names when it asks.</td></tr>
-<tr><td><strong>FTP</strong> (recommended, for the map, switched-off lists, backups and big changes)</td><td>TCP port 21 unless you change
+<tr><td><strong>FTP</strong> (recommended, for the map, <span class="only-ios">List Wizard, </span>switched-off lists, backups and big changes)</td><td>TCP port 21 unless you change
 it, with passive-mode data connections.</td></tr>
 <tr><td><strong>RadScan to RadScan</strong> (who's listening, taking over)</td><td>Bonjour, service
 <code>_radscan._tcp</code>.</td></tr>
@@ -170,8 +172,10 @@ it, with passive-mode data connections.</td></tr>
 and the router in between has no idea where that port lives.</p>
 
 <nav class="more-guides" aria-labelledby="more-guides">
-<h2 id="more-guides">More guides</h2>
+<h2 id="more-guides">More Guides</h2>
 <ul>
+<li class="only-ios"><a href="sds200-list-wizard.html"><strong>Build Favorites Lists with List
+Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
 <li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
 Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles

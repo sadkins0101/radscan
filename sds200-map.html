@@ -32,15 +32,15 @@ A little setup, and you're watching the band.</p>
 
 <nav class="toc" aria-label="On this page">
 <ol>
-<li><a href="#map">How the map finds things</a></li>
-<li><a href="#ftp">Enabling FTP access on your SDS200</a></li>
-<li><a href="#chirp">Importing CHIRP files</a></li>
-<li><a href="#device">Getting a CHIRP file onto your device</a></li>
-<li><a href="#missing">When something's missing from the map</a></li>
+<li><a href="#map">How the Map Finds Things</a></li>
+<li><a href="#ftp">Set Up FTP on Your SDS200</a></li>
+<li><a href="#chirp">Import CHIRP Files</a></li>
+<li><a href="#device">Get a CHIRP File onto Your Device</a></li>
+<li><a href="#missing">When Something's Missing from the Map</a></li>
 </ol>
 </nav>
 
-<h2 id="map">How the map finds things</h2>
+<h2 id="map">How the Map Finds Things</h2>
 <p>The map (Site › Map) shows three kinds of things, and each gets its place a different way.</p>
 <ul>
 <li><strong>Your sites and departments.</strong> The map shows the sites and departments in your scanner's
@@ -65,36 +65,37 @@ same card.</li>
 scanner's range; gray is outside it.</p>
 <p>To see the map before setting anything up, open the Virtual Scanner: its map needs no FTP.</p>
 
-<h2 id="ftp">Enabling FTP access on your SDS200</h2>
+<h2 id="ftp">Set Up FTP on Your SDS200</h2>
 <p>FTP is older than the web and about as fancy as it sounds, but it's how the SDS200 lets programs on your network
 read and write the files on its memory card, with user names and passwords you set on the scanner. RadScan uses it
 for a handful of things, and everything else works without it. It works best with it, though: set up at least the Read Only
 account, and the Writable one too for big changes in about a minute and for putting a backup back.</p>
 
-<h3>What it's for</h3>
+<h3>What It's For</h3>
 <table>
 <thead><tr><th scope="col">The scanner's account</th><th scope="col">What it lets RadScan do</th></tr></thead>
 <tbody>
 <tr><td><strong>Read Only</strong><br>recommended</td><td>Place your sites and departments on the map. Show what's in a
-favorites list that's switched off. Back up your favorites and the scanner's settings. Show channel names and marks on
+favorites list that's switched off. <span class="only-ios">Read the scanner's database for <a href="sds200-list-wizard.html">List Wizard</a>.
+</span>Back up your favorites and the scanner's settings. Show channel names and marks on
 the waterfall. The scanner keeps scanning all the while.</td></tr>
-<tr><td><strong>Writable</strong><br>recommended too</td><td>Send a big change (more than 10 channels, from a CHIRP file or
+<tr><td><strong>Writable</strong><br>recommended too</td><td><span class="only-ios">Save the lists you make with <a href="sds200-list-wizard.html">List Wizard</a>. </span>Send a big change (more than 10 channels, from a CHIRP file or
 a channel pack) in about a minute, instead of about 6 seconds a channel through the scanner's menus. Put a backup of
 your favorites back on the scanner (Restore Favorites).</td></tr>
 </tbody>
 </table>
 <p>Without FTP you can still listen, hold, skip and avoid, switch favorites lists and scan profiles, add channel packs
 and repeaters (through the menus, more slowly), save frequencies, use the waterfall and Trunk Activity, and get alerts
-and recordings.</p>
+and recordings.<span class="only-ios"> List Wizard needs both accounts.</span></p>
 
-<h3>What RadScan does with it</h3>
+<h3>What RadScan Does with It</h3>
 <ul>
 <li><strong>Reading</strong> (Read Only account): RadScan reads the <code>favorites_lists</code> folder (in
 <code>BCDx36HP</code> on the scanner's memory card), that is <code>f_list.cfg</code> and the <code>f_*.hpd</code>
 files. It reads them when it connects, whenever the scanner's
 favorites change (after you edit them on a computer, for example), and after RadScan programs the scanner. A backup
-also takes the scanner's settings files. The scanner keeps scanning while it's read. RadScan never deletes or
-renames anything on the card.</li>
+also takes the scanner's settings files. The scanner keeps scanning while it's read, and nothing on the
+card changes.</li>
 <li><strong>Writing</strong> (Writable account): RadScan backs up all your favorites first (no backup, no write),
 then writes only the favorites files that changed, reads each one back to check it, and puts the old file back if
 it doesn't match. It keeps your last 10 backups made this way.</li>
@@ -104,7 +105,20 @@ the new channels in place. You don't need to restart it or touch its menus. Just
 done.</li>
 </ul>
 
-<h3>Step 1: on the scanner</h3>
+<div class="plat only-ios" data-label="The easy way: RadScan does it">
+<p>RadScan can set up both accounts for you, right in the scanner's menus. You don't touch the scanner.</p>
+<ol>
+<li>Go to <strong>Settings › Scanners</strong>, tap <strong>ⓘ</strong> beside your scanner, then <strong>Scanner
+FTP</strong>.</li>
+<li>Tap <strong>Set It Up for Me</strong>, then <strong>Set It Up</strong>.</li>
+<li>Leave the scanner alone, and keep RadScan open, until it's done. It takes about a minute, and the scanner goes quiet for
+part of it.</li>
+</ol>
+<p>That's all. A user name and password already on the scanner are kept. To do it by hand instead, carry on with steps 1 and
+2.</p>
+</div>
+
+<h3>Step 1: On the Scanner</h3>
 <p>The scanner needs to be on your network by Ethernet already. Its address is under Menu › Settings › LAN
 Settings.</p>
 <ol>
@@ -116,7 +130,7 @@ and a password. The scanner doesn't take the same user name for both.</li>
 next.</li>
 </ol>
 
-<h3>Step 2: in RadScan</h3>
+<h3>Step 2: In RadScan</h3>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
 <ol>
 <li>Go to <strong>Settings › Scanners</strong>, tap <strong>ⓘ</strong> beside your scanner, and under
@@ -148,7 +162,7 @@ device's backup, so on a new phone or tablet, enter them again.</p>
 <p>FTP isn't encrypted, so use it on your own network. Only one program can use the scanner's FTP server at a time:
 if you use another FTP program with the scanner, close it while RadScan reads or writes.</p>
 
-<h3>If the test fails</h3>
+<h3>If the Test Fails</h3>
 <table>
 <thead><tr><th scope="col">RadScan says</th><th scope="col">What to check</th></tr></thead>
 <tbody>
@@ -167,8 +181,8 @@ again.</td></tr>
 favorites lists yet. The map shows what's in favorites lists, not the full database." The login is kept, ready for
 when there's a list.</p>
 
-<h2 id="chirp">Importing CHIRP files</h2>
-<h3>What a CHIRP file is</h3>
+<h2 id="chirp">Import CHIRP Files</h2>
+<h3>What a CHIRP File Is</h3>
 <p><a href="https://chirpmyradio.com">CHIRP</a> is free, open-source software for programming ham radios. It saves
 channel lists as <strong>CSV files</strong>: plain text, one channel per line, with a header line naming the
 columns. RepeaterBook makes them for any area, and hams and clubs share them. RadScan reads a CHIRP CSV and adds its
@@ -177,7 +191,7 @@ repeaters to your SDS200's favorites, ready to scan and placed on the map.</p>
 m, 70 cm, 33 cm and 23 cm) are skipped. For marine, aircraft, FRS/GMRS, MURS and the like, use RadScan's channel
 packs instead.</p>
 
-<h3>Where to get one</h3>
+<h3>Where to Get One</h3>
 <ul>
 <li><strong>RepeaterBook</strong> (<a href="https://www.repeaterbook.com">repeaterbook.com</a>). Sign in (exports
 need a RepeaterBook account), search for repeaters by location, proximity, county or state, then choose
@@ -189,7 +203,7 @@ Export (called Export to CSV in recent CHIRP versions).</li>
 rest.</li>
 </ul>
 
-<h3>What the file needs</h3>
+<h3>What the File Needs</h3>
 <ul>
 <li><strong>A CHIRP CSV:</strong> a text file with CHIRP's header line. CHIRP's own <code>.img</code> files won't
 open; save a CSV with File › Export. Up to 2 MB, which is thousands of repeaters.</li>
@@ -221,7 +235,7 @@ Upgrade (Uniden's DMR upgrade). Otherwise skips it.</td></tr>
 </tbody>
 </table>
 
-<h3>Importing it in RadScan</h3>
+<h3>Import It in RadScan</h3>
 <ol>
 <li>On the Scanner tab, tap the star (Favorites), then <strong>Ham Repeaters</strong>. The first time, tap
 <strong>Set Up Ham Repeaters</strong>.</li>
@@ -247,7 +261,7 @@ minute if the Writable account is set up, or through the menus if not (100 repea
 way).</li>
 </ul>
 
-<h2 id="device">Getting a CHIRP file onto your device</h2>
+<h2 id="device">Get a CHIRP File onto Your Device</h2>
 <p>RadScan opens the file from your device's own file picker when you tap Choose a CHIRP File…, so the file just has
 to be somewhere that picker can see.</p>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
@@ -281,16 +295,16 @@ file into its Download folder.</li>
 RadScan.</p>
 </div>
 
-<h2 id="missing">When something's missing from the map</h2>
+<h2 id="missing">When Something's Missing from the Map</h2>
 <ul>
-<li><strong>The map says it needs the scanner's FTP server.</strong> Set up the Read Only account: <a
-href="#ftp">Enabling FTP access</a>.</li>
+<li><strong>The map says it needs the scanner's FTP server.</strong> Set up the Read Only account, as in <a
+href="#ftp">Set Up FTP on Your SDS200</a>.</li>
 <li id="no-lists"><strong>The map is empty, and says No Favorites Lists on the Scanner.</strong> The map shows the
 sites and departments in your scanner's favorites lists, not the full database. A scanner with no favorites lists of
 its own scans its full database, and has nothing to put on the map. The scanner's location and range are still there,
 with Move Scanner Here. To get a list, tap <strong>Make a List of What's Near Me</strong> under Favorites: the scanner
 copies every system within 10 miles into a new list, Near Me, in about 5 minutes. With the Read Only account set up,
-the map fills in. More in <a
+the map fills in. <span class="only-ios">Or make one of just what you like with <a href="sds200-list-wizard.html">List Wizard</a>. </span>More in <a
 href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android">Starting with No Favorites
 Lists</a>.</li>
 <li><strong>A site or department isn't there.</strong> Its favorites entry has no location (common for ones made by
@@ -310,8 +324,10 @@ Scanner.</li>
 href="support.html" data-android="support-android.html">support page</a>.</p>
 
 <nav class="more-guides" aria-labelledby="more-guides">
-<h2 id="more-guides">More guides</h2>
+<h2 id="more-guides">More Guides</h2>
 <ul>
+<li class="only-ios"><a href="sds200-list-wizard.html"><strong>Build Favorites Lists with List
+Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
 <li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No

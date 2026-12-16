@@ -31,15 +31,15 @@ how it decides, how to move it without a single turn of the knob, and what to ch
 
 <nav class="toc" aria-label="On this page">
 <ol>
-<li><a href="#how">How the scanner decides what's near</a></li>
-<li><a href="#set">Setting the location</a></li>
-<li><a href="#range">Choosing a range</a></li>
-<li><a href="#location-control">Location Control: lists that ignore all this</a></li>
-<li><a href="#quiet">Why isn't it scanning that?</a></li>
+<li><a href="#how">How the Scanner Decides What's Near</a></li>
+<li><a href="#set">Set the Location</a></li>
+<li><a href="#range">Choose a Range</a></li>
+<li><a href="#location-control">Location Control: Lists That Ignore All This</a></li>
+<li><a href="#quiet">Why Isn't It Scanning That?</a></li>
 </ol>
 </nav>
 
-<h2 id="how">How the scanner decides what's near</h2>
+<h2 id="how">How the Scanner Decides What's Near</h2>
 <p>Every system in the SDS200's database, and every site and department in favorites lists built from it, carries an
 area, usually a circle: a center, and a radius that covers the area it serves. A county sheriff gets a county-sized circle; a city's
 fire department gets a city-sized one.</p>
@@ -54,7 +54,7 @@ Lists</a>).</p>
 gray. If you're wondering what the scanner thinks is "near", the map is the quickest way to see it (<a
 href="sds200-map.html?ios" data-android="sds200-map.html?android">the map guide</a> covers setting it up).</p>
 
-<h2 id="set">Setting the location</h2>
+<h2 id="set">Set the Location</h2>
 <h3>From RadScan</h3>
 <p>It's on the map, in the <strong>Scanner Location</strong> card: the scanner's coordinates, a
 <strong>Range</strong> menu, and <strong>Move Scanner Here</strong>. The card stays open until the scanner has a
@@ -77,7 +77,7 @@ location on the scanner itself without it. On the Virtual Scanner, the location 
 County, Kansas.</p>
 </div>
 
-<h3>On the scanner itself</h3>
+<h3>On the Scanner Itself</h3>
 <p>Under <strong>Menu › Set Your Location and Range</strong>, the SDS200 offers four ways, each with its own starting
 range:</p>
 <table>
@@ -96,7 +96,7 @@ range of 0 miles.</td></tr>
 <p>Move Scanner Here is the manual method without the typing: your position, set from your phone. If your
 scanner has a GPS receiver connected, it keeps its location up to date by itself.</p>
 
-<h2 id="range">Choosing a range</h2>
+<h2 id="range">Choose a Range</h2>
 <p>The range is how far out from its location the scanner reaches, from <strong>0 to 50 miles</strong>, Uniden's limit for the SDS200.</p>
 <ul>
 <li><strong>0 miles</strong> means "I'm exactly here": a system is scanned only if its own circle covers the spot.
@@ -112,10 +112,11 @@ away.</p>
 <p><strong>Make a List of What's Near Me</strong>, for a scanner with no favorites lists, copies what's within 10
 miles of the scanner into a new list. If your range is wider, it's set to 10 miles for the copy, then put back. If the copy is
 cut short, RadScan puts the range back the next time it connects, unless you've changed it since. Set the scanner's
-location before you start: the copy is made around it.</p>
+location before you start: the copy is made around it.<span class="only-ios"> <a href="sds200-list-wizard.html">List Wizard</a> uses the same
+location when you choose At the Scanner.</span></p>
 </div>
 
-<h2 id="location-control">Location Control: lists that ignore all this</h2>
+<h2 id="location-control">Location Control: Lists That Ignore All This</h2>
 <p>Each favorites list has a <strong>Use Location Control</strong> setting, and everything above applies only to lists
 that use it. With it off, everything in the list is scanned wherever the scanner is set. That suits a list of
 channels you always want, location or not.</p>
@@ -128,7 +129,7 @@ uses Location Control.</li>
 <p>So if moving the scanner changes nothing, check this first: a list with Location Control off doesn't care where the
 scanner is.</p>
 
-<h2 id="quiet">Why isn't it scanning that?</h2>
+<h2 id="quiet">Why Isn't It Scanning That?</h2>
 <p>When a channel you expect stays quiet (or the scanner says <strong>Nothing to Scan</strong>), it's almost always
 one of these. Check them in order. (No favorites lists on the scanner? Then it's on its full database, and only the
 service type, the range and avoids apply.)</p>
@@ -148,8 +149,10 @@ place's card on the map says so, and Favorites shows avoided items dimmed, marke
 </ol>
 
 <nav class="more-guides" aria-labelledby="more-guides">
-<h2 id="more-guides">More guides</h2>
+<h2 id="more-guides">More Guides</h2>
 <ul>
+<li class="only-ios"><a href="sds200-list-wizard.html"><strong>Build Favorites Lists with List
+Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
 <li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No

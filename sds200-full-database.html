@@ -32,16 +32,16 @@ own with one button.</p>
 
 <nav class="toc" aria-label="On this page">
 <ol>
-<li><a href="#full-database">The full database</a></li>
-<li><a href="#what-works">What works right away, and what a list adds</a></li>
-<li><a href="#near-me">Make a list of what's near you</a></li>
-<li><a href="#wait">The wait</a></li>
-<li><a href="#cut-short">If RadScan closes or your device sleeps</a></li>
-<li><a href="#after">Once you have a list</a></li>
+<li><a href="#full-database">The Full Database</a></li>
+<li><a href="#what-works">What Works Right Away, and What a List Adds</a></li>
+<li><a href="#near-me">Make a List of What's Near You</a></li>
+<li><a href="#wait">While the Scanner Works</a></li>
+<li><a href="#cut-short">If RadScan Closes or Your Device Sleeps</a></li>
+<li><a href="#after">Once You Have a List</a></li>
 </ol>
 </nav>
 
-<h2 id="full-database">The full database</h2>
+<h2 id="full-database">The Full Database</h2>
 <p>An SDS200 carries the whole RadioReference database on its memory card: every system Uniden knows about,
 nationwide. With no favorites lists of its own, the scanner scans its <strong>Full Database</strong>: every system
 whose area reaches its circle (its <a href="sds200-location.html?ios#how"
@@ -51,7 +51,7 @@ off.</p>
 Favorites Lists on the Scanner</strong>: the scanner is scanning its full database, every system near its location.
 Under your scan profiles, it reads "Scanning the full database · all service types" (or how many of them are on).</p>
 
-<h2 id="what-works">What works right away, and what a list adds</h2>
+<h2 id="what-works">What Works Right Away, and What a List Adds</h2>
 <p>Most of RadScan doesn't care where the scanner's channels come from:</p>
 <ul>
 <li><strong>Listening, the waterfall, alerts and recordings</strong> work as on any scanner.</li>
@@ -74,7 +74,14 @@ map guide</a>.</li>
 <li><strong>Show Avoided</strong> gathers everything you've avoided in your lists.</li>
 </ul>
 
-<h2 id="near-me">Make a list of what's near you</h2>
+<h2 id="near-me">Make a List of What's Near You</h2>
+<div class="plat only-ios" data-label="Two ways to do it">
+<ul>
+<li><strong>Just what you like:</strong> <a href="sds200-list-wizard.html">List Wizard</a> builds a list from what you want to hear and where.
+The scanner stops for a few minutes at most.</li>
+<li><strong>Everything nearby:</strong> Make a List of What's Near Me, below. One button, and it needs no FTP setup.</li>
+</ul>
+</div>
 <p>The SDS200 can copy what it scans into a favorites list of its own. It's buried in its menus, and RadScan does the
 digging: one button, and the scanner builds a list of everything near it.</p>
 <p>Before you start, check that the scanner is set where it really is: the copy is made around its location. The map's
@@ -97,14 +104,14 @@ list, <strong>Near Me</strong>, with the lowest free quick key, switched on.</li
 end, so Near Me is what you hear.</li>
 <li><strong>If your range is wider than 10 miles, it's set to 10 for the copy, then put back</strong> as you had it. If
 it's smaller, the copy uses yours.</li>
-<li class="only-android"><strong>Where there's more nearby than one list can hold (1 MB),</strong> the lesser-used service
+<li><strong>Where there's more nearby than one list can hold (1 MB),</strong> the lesser-used service
 types, such as Business, are left out of the copy. Your own service types stay as you have them.</li>
 </ul>
 <div class="tip" data-label="Good to know">
 <p>The scanner does the copying itself, through its own menus. All it needs is RadScan.</p>
 </div>
 
-<h2 id="wait">The wait</h2>
+<h2 id="wait">While the Scanner Works</h2>
 <p>It takes the scanner <strong>about 5 minutes</strong>: anywhere from three and a half to six and a half, in our
 measurements. While it works, it <strong>goes quiet</strong>. No audio, and it doesn't answer RadScan until it's done.
 That's the scanner's own limit, not RadScan's: it's building the list on its own card, and it won't do anything else
@@ -127,17 +134,16 @@ and tells you how many systems went into Near Me.</p>
 <tbody>
 <tr><td>The scanner didn't answer again after… It may still be working: give it a few minutes.</td><td>The scanner is
 taking longer than expected. Leave it alone a few minutes; RadScan finishes up when it next connects.</td></tr>
-<tr><td><span class="only-ios">The scanner made the list but saved nothing in it at… there's too much in range. The empty
-list was deleted.</span><span class="only-android">The scanner made the list but saved nothing in it… there are more
-systems nearby than a Favorites list can contain (1 MB). The empty list was deleted.</span></td><td>The scanner is back
+<tr><td>The scanner made the list but saved nothing in it… there are more systems nearby than a Favorites list can
+contain (1 MB). The empty list was deleted.</td><td>The scanner is back
 on its full database, as it was. Set a smaller range on the map's Scanner Location card and try again, or start with
-Channel Packs, Ham Repeaters or Add to Saved Frequencies.</td></tr>
+<span class="only-ios"><a href="sds200-list-wizard.html">List Wizard</a>, </span>Channel Packs, Ham Repeaters or Add to Saved Frequencies.</td></tr>
 <tr><td>The scanner's location couldn't be read.</td><td>Check the scanner's location (Menu › Set Your Location and
 Range on the scanner, or Move Scanner Here), then try again.</td></tr>
 </tbody>
 </table>
 
-<h2 id="cut-short">If RadScan closes or your device sleeps</h2>
+<h2 id="cut-short">If RadScan Closes or Your Device Sleeps</h2>
 <p>Once the scanner has started copying, nothing can stop it, and it finishes by itself. What it doesn't do is go back
 to scanning afterwards: it waits on its menu for RadScan. So if RadScan was closed, or your device went to sleep,
 <strong>the scanner isn't scanning until RadScan connects again</strong>.</p>
@@ -154,26 +160,28 @@ alone.</li>
 Back as It Was</strong>, and you can try Make a List of What's Near Me again.</p>
 <p>A device that only goes to sleep is fine too: the job carries on when it wakes.</p>
 
-<h2 id="after">Once you have a list</h2>
+<h2 id="after">Once You Have a List</h2>
 <p>The No Favorites Lists card goes away, and Near Me sits under Favorites Lists like any other list. Everything in <a
 href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android">the favorites guide</a> applies from
 here:</p>
 <ul>
 <li><strong>Switch systems and departments on and off,</strong> avoid what you don't want, and hold on what you
 do.</li>
-<li><strong>Add more</strong> with Channel Packs, Ham Repeaters or Add to Saved Frequencies, under Add to the
+<li><strong>Add more</strong> with <span class="only-ios"><a href="sds200-list-wizard.html">List Wizard</a>, </span>Channel Packs, Ham Repeaters or Add to Saved Frequencies, under Add to the
 Scanner. Each makes a list of its own, and they're another way to start if you'd rather not copy the database.</li>
 <li><strong>The map fills in</strong> with Near Me's sites and departments, if the scanner has a <a
 href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">Read Only FTP login</a> set up.</li>
 <li><strong>Scan profiles</strong> can now switch lists as well as service types.</li>
 <li><strong>Switch Near Me off</strong> whenever you like. If it's the only list being scanned, RadScan offers the full
 database in its place (<a href="sds200-favorites.html?ios#switched-off"
-data-android="sds200-favorites.html?android#switched-off">Switching lists off</a>).</li>
+data-android="sds200-favorites.html?android#switched-off">Switch a List Off</a>).</li>
 </ul>
 
 <nav class="more-guides" aria-labelledby="more-guides">
-<h2 id="more-guides">More guides</h2>
+<h2 id="more-guides">More Guides</h2>
 <ul>
+<li class="only-ios"><a href="sds200-list-wizard.html"><strong>Build Favorites Lists with List
+Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
 <li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to
 Your Network</strong><span>Getting the scanner and your device talking, and keeping it that way.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
