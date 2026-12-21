@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced: Listen Away from Home with Tailscale: RadScan with the SDS200</title>
+<meta name="description" content="For experts who run their own network: reaching a Uniden SDS200 from away with RadScan through a Tailscale subnet router. RadScan and Tailscale are not affiliated, and VPN setups are not supported.">
+<link rel="stylesheet" href="style.css">
+<meta name="apple-itunes-app" content="app-id=6833056812">
+<link rel="canonical" href="https://radscan.enetworx.net/sds200-tailscale.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Advanced: Listen Away from Home with Tailscale: RadScan with the SDS200">
+<meta property="og:description" content="For experts who run their own network: reaching a Uniden SDS200 from away with RadScan through a Tailscale subnet router. RadScan and Tailscale are not affiliated, and VPN setups are not supported.">
+<meta property="og:url" content="https://radscan.enetworx.net/sds200-tailscale.html">
+<meta property="og:image" content="https://radscan.enetworx.net/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
+</head>
+<body>
+<main class="guide">
+<a class="home-link" href="./?ios" data-android="./?android" aria-label="RadScan home"><img src="img/icon-128.png" alt="" width="44" height="44"></a>
+<h1>Advanced: Listen Away from Home with Tailscale</h1>
+<p class="muted">If you already run your own network, you can put your SDS200 behind a Tailscale subnet router and use
+RadScan from anywhere your <span class="only-ios">iPhone</span><span class="only-android">phone</span> has a connection: controls, display and audio. This is an expert's project, and it's
+yours to build and look after.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
+
+<div class="warn" data-label="Experts only: read this first">
+<ul>
+<li><strong>This is an advanced setup.</strong> It requires a computer that's always on, the command line, and a working
+knowledge of subnets and routing. RadScan doesn't need any of it to work with your scanner at home.</li>
+<li><strong>RadScan and Tailscale are not affiliated in any way.</strong> Tailscale is another company's product, with its
+own account, terms and support. Neither one makes, endorses, sponsors or supports the other.</li>
+<li><strong>We don't support it.</strong> This page is everything we offer on the subject. We can't help you set up or
+fix Tailscale, a VPN, a Raspberry Pi, your router or your network, and a VPN that won't work isn't a problem with
+RadScan.</li>
+</ul>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<ol>
+<li><a href="#you">Is This for You?</a></li>
+<li><a href="#how">How It Works</a></li>
+<li><a href="#details">Technical Details: The Scanner's Own Limits</a></li>
+<li><a href="#need">What You Need</a></li>
+<li><a href="#router">Set Up the Subnet Router</a></li>
+<li><a href="#others">Other Systems You Can Use</a></li>
+<li><a href="#approve">Approve the Route</a></li>
+<li><a href="#phone">Connect Your <span class="only-ios">iPhone</span><span class="only-android">Phone</span></a></li>
+<li><a href="#listen">Try It</a></li>
+<li><a href="#trouble">If It Doesn't Work</a></li>
+<li><a href="#support">Where Our Support Ends</a></li>
+</ol>
+</nav>
+
+<h2 id="you">Is This for You?</h2>
+<p>It is if all of these sound like you:</p>
+<ul>
+<li>You know what <code>192.168.1.0/24</code> means, and which range your own network uses.</li>
+<li>You've used SSH and <code>sudo</code>, and you'd read a command before you paste it.</li>
+<li>When something on your network breaks, you're the one who fixes it.</li>
+</ul>
+<p>If not, skip this one. At home, RadScan works in full without any of it: start with
+<a href="sds200-network.html?ios" data-android="sds200-network.html?android">Connecting Your SDS200 to Your Network</a>.</p>
+
+<h2 id="how">How It Works</h2>
+<p>The SDS200 can't run Tailscale itself. So a computer on your home network joins your Tailscale network (your
+"tailnet") and passes traffic on to the scanner. Tailscale calls that computer a <strong>subnet router</strong>. Your
+<span class="only-ios">iPhone</span><span class="only-android">phone</span> joins the same tailnet, and RadScan keeps using the scanner's usual home address.</p>
+<p>The audio is the hard part. The scanner starts sending it by itself, and a subnet router normally has no way to know
+it's meant for your phone. RadScan now opens the way for it just before the audio starts. It does that only when the
+scanner is on another network, so nothing changes at home.</p>
+
+<section class="specs" id="details" aria-labelledby="details-title">
+<h2 id="details-title">Technical Details: The Scanner's Own Limits</h2>
+<p>Some things are decided by the SDS200 itself. Neither RadScan nor Tailscale can change them, and they explain most of what
+people run into.</p>
+<dl>
+<div><dt>One audio stream, one listener</dt>
+<dd>The scanner sends its audio to a single device at a time, counting home and away together. A second device waits its turn,
+and a third is turned away.</dd></div>
+<div><dt>Anyone who can reach it can control it</dt>
+<dd>The scanner takes commands from any device on its network, several at once, and never asks for a password. Two people can
+change channels on each other. Think about who you let into your tailnet.</dd></div>
+<div><dt>The live display goes to one device at a time</dt>
+<dd>With two connected, one display can stall for a few seconds.</dd></div>
+<div><dt>Controls and audio travel separately</dt>
+<dd>The audio comes only as UDP, which the scanner starts sending by itself. That's why the controls can work on a network
+where the audio never arrives.</dd></div>
+<div><dt>A connection that ends badly can jam the audio</dt>
+<dd>The controls carry on, but the audio stays off until the scanner restarts.</dd></div>
+</dl>
+</section>
+
+<h2 id="need">What You Need</h2>
+<ul>
+<li class="only-ios"><strong>RadScan for iPhone 1.2.3 or later.</strong> With 1.2.2 and earlier, expect controls but no audio.</li>
+<li class="only-android"><strong>RadScan for Android 1.2.2 or later.</strong></li>
+<li><strong>RadScan already working at home,</strong> controls and audio, with no VPN. Don't go on until it does.</li>
+<li><strong>An address for the scanner that stays the same.</strong> Reserve it in your router
+(<a href="sds200-network.html?ios#address" data-android="sds200-network.html?android#address">here's why</a>). RadScan's search doesn't reach across a VPN.</li>
+<li><strong>Something at home that's always on</strong> to be the subnet router. This guide uses a Linux computer, such as a
+Raspberry Pi. <a href="#others">Other systems</a> can do it too.</li>
+<li><strong>A Tailscale account.</strong> You sign in with an account you already have, such as Apple, Google, Microsoft or
+GitHub. At the time of writing, Tailscale has a free plan for personal use.</li>
+</ul>
+
+<h2 id="router">Set Up the Subnet Router</h2>
+<p>These are Tailscale's own steps for Linux, as they were in December 2026. If theirs have changed, follow theirs:
+<a href="https://tailscale.com/docs/features/subnet-routers">Subnet routers</a>, in Tailscale's documentation.</p>
+<ol>
+<li><p><strong>Install Tailscale</strong> on the computer at home:</p>
+<pre><code>curl -fsSL https://tailscale.com/install.sh | sh</code></pre></li>
+<li><p><strong>Turn on IP forwarding,</strong> so it may pass traffic on:</p>
+<pre><code>echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf</code></pre></li>
+<li><p><strong>Join your tailnet.</strong> This prints a web address. Open it and sign in:</p>
+<pre><code>sudo tailscale up</code></pre></li>
+<li><p><strong>Offer your home network</strong> to the tailnet. Put your own range in place of the one here:</p>
+<pre><code>sudo tailscale set --advertise-routes=192.168.1.0/24</code></pre>
+<p>To offer the scanner and nothing else, give its address alone, such as <code>192.168.1.50/32</code>.</p></li>
+</ol>
+
+<h2 id="others">Other Systems You Can Use</h2>
+<p>Tailscale can make a subnet router of more than a Linux computer. If you'd rather use something you already have, follow
+Tailscale's own instructions for it:</p>
+<ul>
+<li><a href="https://tailscale.com/docs/features/subnet-routers?tab=macos">A Mac</a></li>
+<li><a href="https://tailscale.com/docs/features/subnet-routers?tab=windows">A Windows PC</a></li>
+<li><a href="https://tailscale.com/docs/install/appletv">An Apple TV</a></li>
+<li><a href="https://tailscale.com/docs/features/subnet-routers?tab=android">An Android device</a></li>
+<li>Network storage: <a href="https://tailscale.com/docs/integrations/synology">Synology</a>,
+<a href="https://tailscale.com/docs/integrations/qnap">QNAP</a> and
+<a href="https://tailscale.com/docs/integrations/nas">others</a></li>
+</ul>
+<p>It has to stay on and connected whenever you want to listen. <strong>We haven't tested RadScan with any of these,</strong>
+and the scanner's audio may not get through every one. Whichever you use, the rest of this guide is the same.</p>
+
+<h2 id="approve">Approve the Route</h2>
+<p>Nothing gets through until you do this, and it's the step most easily missed.</p>
+<ol>
+<li>Open the <a href="https://login.tailscale.com/admin/machines">Machines page</a> of Tailscale's admin console. Your
+computer has a <strong>Subnets</strong> badge.</li>
+<li>Select the computer. Under <strong>Subnets</strong>, choose <strong>Review</strong>, check your route, and choose
+<strong>Save</strong>.</li>
+<li>Back on the Machines page, open the menu at the end of the computer's row and choose <strong>Disable Key
+Expiry</strong>. Otherwise its sign-in runs out after a few months, and the scanner goes out of reach.</li>
+</ol>
+<p>If you've written your own access rules in Tailscale, they have to allow your <span class="only-ios">iPhone</span><span class="only-android">phone</span> to reach the scanner too.</p>
+
+<h2 id="phone">Connect Your <span class="only-ios">iPhone</span><span class="only-android">Phone</span></h2>
+<ol>
+<li class="only-ios">Install <strong>Tailscale</strong> from the App Store, open it, and allow the VPN configuration.</li>
+<li class="only-android">Install <strong>Tailscale</strong> from Google Play, and open it.</li>
+<li>Sign in <strong>the same way you did for the computer at home</strong>. A different sign-in can make a second,
+separate tailnet, and the two won't see each other.</li>
+</ol>
+<p class="only-android">If your tailnet uses Sign in with Apple and that doesn't work on your phone, join it with an auth key
+instead (in Tailscale's app: your picture or the gear at the top right, then the first row, Accounts, the three dots, Use an
+auth key). Then, on the Machines page, choose <strong>Disable Key Expiry</strong> for the phone too.</p>
+
+<h2 id="listen">Try It</h2>
+<ol class="only-ios">
+<li>In RadScan, tap <strong>Stop</strong> if you're listening.</li>
+<li>Turn off Wi-Fi, so your iPhone is on cellular data, and check that Tailscale is connected.</li>
+<li>Open RadScan, choose your scanner, and wait for the controls to work.</li>
+<li>Tap <strong>Listen</strong>.</li>
+</ol>
+<ol class="only-android">
+<li>If you're listening, tap the <strong>stop</strong> button on the card at the top of the Scanner tab.</li>
+<li>Turn off Wi-Fi, so your phone is on cellular data, and make sure Tailscale is connected.</li>
+<li>Open RadScan. If you have more than one scanner, choose it in <strong>Settings › Scanners</strong>.</li>
+<li>Wait for the controls to work, then tap the <strong>play</strong> button.</li>
+</ol>
+<div class="tip" data-label="Good to know">
+<ul>
+<li><strong>Tap Stop before you change networks</strong> or turn Tailscale on or off. If the connection vanishes while
+you're listening, the scanner's audio can jam until the scanner restarts, and you may not be there to restart it.<span
+class="only-android"> On Android, switching Tailscale off cuts RadScan's audio at once, without telling the scanner. RadScan
+then tries again every 6 minutes, and with <strong>Settings › Audio › Reboot scanner if audio gets stuck</strong> on, it
+restarts the scanner once.</span></li>
+<li class="only-android"><strong>A dropped signal is fine</strong> while Tailscale stays on: the audio comes back by itself
+once the connection does.</li>
+<li><strong>Listening uses cellular data:</strong> allow about 50 MB an hour.</li>
+<li><strong>One listener at a time.</strong> If you're listening from away, nobody at home can
+(<a href="#details">here's why</a>).</li>
+<li><strong>Away on someone else's Wi-Fi?</strong> If their network uses the same address range as yours, the two can
+clash. Cellular data avoids that.</li>
+</ul>
+</div>
+<p><strong>Please don't forward the scanner's ports to the internet instead.</strong> One stray connection to its audio
+port can leave it silent until it restarts.</p>
+
+<h2 id="trouble">If It Doesn't Work</h2>
+<p>First, turn Tailscale off and try RadScan on your home Wi-Fi. <strong>If it works there, RadScan and your scanner are
+fine,</strong> and the trouble is somewhere in the VPN or the network. Then look here:</p>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">Where to look</th></tr></thead>
+<tbody>
+<tr><td><strong>No controls and no audio</strong></td><td>The route isn't approved, Tailscale is off at one end, the two ends
+are in different tailnets, or the scanner's address has changed.</td></tr>
+<tr><td><strong>Controls, but no audio</strong></td><td><span class="only-ios">Your RadScan is 1.2.2 or earlier, another</span><span
+class="only-android">Another</span> device is listening, or your
+subnet router or a firewall changes or blocks UDP. RadScan sends from its own audio port to the scanner's, and the audio
+has to come back along the same path.</td></tr>
+<tr><td><strong>It worked for months, then stopped</strong></td><td>The subnet router's sign-in ran out. Sign it in again, and
+disable key expiry.</td></tr>
+<tr><td><strong>The Connection Test complains</strong></td><td>It points out that a VPN is on and that you're not on Wi-Fi. Over
+Tailscale that's expected. What matters is whether audio arrived.</td></tr>
+</tbody>
+</table>
+<p>For anything about Tailscale itself, go to <a href="https://tailscale.com/docs">Tailscale's documentation</a> or
+<a href="https://tailscale.com/contact/support">Tailscale's support</a>.</p>
+
+<h2 id="support">Where Our Support Ends</h2>
+<p><strong>We support RadScan on your home network, with no VPN in between.</strong> If something's wrong there,
+<a href="support.html" data-android="support-android.html">we're glad to help</a>.</p>
+<p>We don't support Tailscale, other VPNs, subnet routers, or listening from away. Every home network is its own mix of routers,
+firewalls, internet providers and settings, and we can't learn, test or troubleshoot them all. So we don't offer help with any
+of them, by email or any other way.</p>
+<p>Please don't report a VPN that won't work, or one of <a href="#details">the scanner's own limits</a>, as a fault in RadScan.
+This page comes as it is, with no promise that it will work on your network or go on working as Tailscale, <span class="only-ios">iOS</span><span class="only-android">Android</span> or your router
+changes.</p>
+
+<nav class="more-guides" aria-labelledby="more-guides">
+<h2 id="more-guides">More Guides</h2>
+<ul>
+<li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to Your Network</strong><span>Getting the scanner and
+your device talking, and keeping it that way.</span></a></li>
+<li><a href="sds200-list-wizard.html?ios" data-android="sds200-list-wizard.html?android"><strong>Build Favorites Lists with List
+Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
+<li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles and Channel Packs</strong><span>What to scan,
+switched from one screen.</span></a></li>
+<li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP Files</strong><span>The scanner's FTP server for the map,
+and ham repeaters from RepeaterBook.</span></a></li>
+<li class="only-ios"><a href="sds200-iphone.html"><strong>Listen to Your SDS200 on iPhone, iPad or Mac</strong><span>What you need, getting
+it going, and everything you can do from your phone.</span></a></li>
+<li class="only-android"><a href="sds200-android.html"><strong>Listen to Your SDS200 on
+Android</strong><span>What you need, getting it going, and everything you can do from your phone.</span></a></li>
+</ul>
+</nav>
+
+<footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Tailscale Inc., Uniden
+or Icom, and Tailscale isn't made, endorsed or supported by RadScan. Tailscale is a registered trademark of Tailscale Inc. Uniden,
+SDS200 and the other names here are trademarks of their owners, used only to say what works with what.
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

@@ -84,6 +84,31 @@ html.js .platform { display: inline-flex; }
   font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 /* An aside: a tip or a bit of background, set apart from the steps. */
 .tip { margin: 16px 0 18px; padding: 16px 18px 2px; border-radius: 4px; background: rgba(127, 127, 127, .08); }
+/* A warning that must be read before the rest (the Tailscale guide): an aside with an orange edge all round. */
+.warn { margin: 0 0 24px; padding: 16px 18px 6px; border: 2px solid var(--orange); border-radius: 4px;
+  background: rgba(255, 122, 26, .07); }
+.warn::before { content: attr(data-label); display: block; margin-bottom: 10px; color: var(--link);
+  font: 700 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+/* A spec sheet (the Tailscale guide's Technical Details), a whole section in one panel, meant to stand out from the tips and
+   the warning: its heading is a solid bar in the text's own color, over a strip of tuning marks like the front page's
+   frequency ruler, then a row for each fact. */
+.specs { --pad: 24px; margin: 48px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  background: rgba(127, 127, 127, .06); box-shadow: 0 14px 40px rgba(0, 0, 0, .18); scroll-margin-top: 20px; }
+.specs h2 { margin: 0; padding: 16px var(--pad); border: 0; background: var(--text); color: var(--bg); }
+.specs h2::before { content: none; }
+.specs > p { margin: 0; padding: 30px var(--pad) 18px; background:
+  repeating-linear-gradient(90deg, var(--orange) 0 2px, transparent 2px 60px) var(--pad) 0 / 100% 12px no-repeat,
+  repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 12px) var(--pad) 0 / 100% 6px no-repeat; }
+.specs dl { margin: 0; }
+.specs dl > div { display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 26fr); gap: 4px 26px; padding: 16px var(--pad);
+  border-top: 1px solid var(--line); }
+.specs dt { font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.specs dd { margin: 0; font-size: 16px; line-height: 1.55; }
+/* The next section's own hairline would double up under the panel's edge. */
+.specs + h2 { border-top: 0; padding-top: 0; }
+.specs + h2::before { content: none; }
+@media (min-width: 820px) { .specs { margin-inline: -36px; } }
+@media (max-width: 600px) { .specs { --pad: 18px; } .specs dl > div { grid-template-columns: 1fr; padding-block: 14px; } }
 /* A screenshot in a guide: an app screen, cropped to the part being described, never wider than it reads well. */
 .shot { margin: 18px 0 22px; }
 .shot img { display: block; width: 100%; max-width: var(--w, 420px); height: auto; border-radius: 12px;
