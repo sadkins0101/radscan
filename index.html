@@ -47,7 +47,10 @@
 
   STORE LINKS: the data-store="ios" links go to https://apps.apple.com/app/radscan/id6833056812, the hero's as
   words, the pricing's as Apple's official badge (img/app-store-badge.svg, unaltered, once per page).
-  The data-store="android" buttons say "Coming soon to Google Play".
+  The data-store="android" links go to https://play.google.com/store/apps/details?id=net.enetworx.radscan (fixed by the package
+  name), the hero's as words, the pricing's as Google's official badge (img/google-play-badge.png, unaltered: its
+  transparent edge is the badge's clear space, so it's shown 81px tall for a 54px badge, the App Store badge's height,
+  as Google asks). The footer carries Google's attribution for the badge.
 -->
 <style>
 /* The two typefaces, served from fonts/ (Latin only: the page is in English). Both are variable: Archivo in weight
@@ -126,6 +129,7 @@ p { margin: 0; }
 /* Apple's badge, as supplied: no hover motion or recolouring (Apple's marketing guidelines). */
 .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .store-badge img { height: 54px; width: auto; }
+.store-badge.play img { height: 81px; margin: -13px; }
 
 /* Device frames follow the device: --pw is the phone's width. */
 .phone { --pw: 300px; width: var(--pw); margin: 0; padding: 8px; border-radius: calc(var(--pw) * .145); background: var(--frame);
@@ -290,8 +294,8 @@ p { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .chips li { font: 600 15px/1 var(--sans); font-stretch: 112%; padding: 12px 15px; border-radius: var(--r); color: var(--text);
   background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px var(--line-2); }
-/* List Wizard, the first feature (Android shows "Program it from your phone." here, at the usual width). */
-html[data-platform="ios"] .ch-wizard { width: min(1240px, 92vw); }
+/* List Wizard, the first feature, wider than the others. */
+.ch-wizard { width: min(1240px, 92vw); }
 .wand { display: block; width: clamp(84px, 8.4vw, 124px); height: auto; margin: 0 0 26px -4px; overflow: visible; filter: drop-shadow(0 0 26px rgba(255, 122, 26, .45)); }
 .wand path { fill: none; stroke-linecap: round; }
 .wand .stick { stroke: var(--orange); stroke-width: 6.5; }
@@ -487,7 +491,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   .ch { width: 84vw; grid-template-columns: 1fr; align-items: start; align-content: start; padding: 28px 22px 8px; }
   .ch:first-child { padding-left: 0; }
   .band:not(.is-pinned) .ch .phone { --pw: min(236px, 58vw); }
-  html[data-platform="ios"] .ch-wizard { width: 84vw; }
+  .ch-wizard { width: 84vw; }
   .band:not(.is-pinned) .wiz-art .phone { --pw: min(236px, 34vw); }
   .ch-listen .chips, .packs { width: 100%; }
   .packs { display: flex; flex-wrap: wrap; }
@@ -578,9 +582,13 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
             <strong>Connecting to Your Network</strong>
             <span class="menu-desc">Getting the scanner and your device talking, and keeping it that way.</span>
           </a>
-          <a class="menu-item only-ios" href="sds200-list-wizard.html">
+          <a class="menu-item" href="sds200-list-wizard.html?ios" data-android="sds200-list-wizard.html?android">
             <strong>Build Favorites Lists with List Wizard</strong>
             <span class="menu-desc">Choose what you want to hear and where, and List Wizard builds the list for you.</span>
+          </a>
+          <a class="menu-item" href="sds200-heard-list.html?ios" data-android="sds200-heard-list.html?android">
+            <strong>Build a List from What You've Heard</strong>
+            <span class="menu-desc">Save every call your scanner stops on, then make a list of only what's really busy.</span>
           </a>
           <a class="menu-item" href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android">
             <strong>Starting with No Favorites Lists</strong>
@@ -629,7 +637,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
         <p class="lede rise" style="--d:1">Listen anywhere in the house, control it from the couch, and see what it's hearing. Straight over your own network.</p>
         <div class="ctas rise" style="--d:2">
           <a class="btn btn-primary only-ios" href="https://apps.apple.com/app/radscan/id6833056812" data-store="ios">Download on the App Store</a>
-          <a class="btn btn-primary only-android" href="#pricing" data-store="android">Coming soon to Google Play</a>
+          <a class="btn btn-primary only-android" href="https://play.google.com/store/apps/details?id=net.enetworx.radscan" data-store="android">Get it on Google Play</a>
           <a class="btn btn-ghost" href="#features">See what it does</a>
         </div>
       </div>
@@ -671,7 +679,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     <div class="band" id="band">
       <div class="ruler">
         <div class="ticks" aria-hidden="true"></div>
-        <button type="button" class="station" style="--p:10%" aria-current="true"><span class="vh"><span class="only-ios">List Wizard builds your favorites.</span><span class="only-android">Program it from your phone.</span></span></button>
+        <button type="button" class="station" style="--p:10%" aria-current="true"><span class="vh">List Wizard builds your favorites.</span></button>
         <button type="button" class="station" style="--p:30%" aria-current="false"><span class="vh">Listen anywhere in the house.</span></button>
         <button type="button" class="station" style="--p:50%" aria-current="false"><span class="vh">Every key you reach for.</span></button>
         <button type="button" class="station" style="--p:70%" aria-current="false"><span class="vh">Every transmission, as it happens.</span></button>
@@ -680,7 +688,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
       </div>
       <div class="track" tabindex="0" role="region" aria-label="Features">
         <article class="ch ch-wizard is-on">
-          <div class="only-ios">
+          <div>
             <svg class="wand" viewBox="0 0 64 64" aria-hidden="true">
               <path class="stick" d="M27 27 56 56"/><path class="tip" d="M20.5 20.5 26 26"/>
               <path class="spark s1" d="M38 4c1 6.5 3.5 9 10 10-6.5 1-9 3.5-10 10-1-6.5-3.5-9-10-10 6.5-1 9-3.5 10-10Z"/>
@@ -694,21 +702,18 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
               <p><strong>Know your systems?</strong> Take full control. Pick every agency, channel and tower yourself, on a map or by name, from the scanner's own nationwide database.</p>
             </div>
             <div class="wiz-go">
-              <a class="btn btn-primary" href="sds200-list-wizard.html">See how it works</a>
+              <a class="btn btn-primary" href="sds200-list-wizard.html?ios" data-android="sds200-list-wizard.html?android">See how it works</a>
               <p class="wiz-nc">No Computer Needed</p>
             </div>
           </div>
           <div class="wiz-art only-ios">
-            <figure class="phone"><img src="img/wizard-ways.webp" width="780" height="1696" loading="lazy" alt="List Wizard's first page: Build One for Me with a magic wand, topics such as Police &amp; Fire and Trains, Explore the Map and Look It Up."></figure>
+            <figure class="phone"><img src="img/wizard-ways.webp" width="780" height="1696" loading="lazy" alt="List Wizard's first page: Build One for Me with a magic wand, topics such as Police &amp; Fire and Trains, From What You've Heard and Explore the Map."></figure>
             <figure class="phone"><img src="img/wizard-what.webp" width="780" height="1696" loading="lazy" alt="List Wizard asking What Do You Want to Hear?, with Police, Fire and Ambulance chosen, and Roads &amp; Buses, Aircraft, Trains, Ham Radio and Schools to choose from."></figure>
           </div>
-          <div class="only-android">
-            <h3 class="display">Program it from your phone.</h3>
-            <p>Add nearby ham repeaters and ready-made channel packs to your favorites. Back up your favorites and settings over the scanner's FTP server, and put them back.</p>
+          <div class="wiz-art only-android">
+            <figure class="phone"><img src="img/android-wizard-ways.webp" width="780" height="1751" loading="lazy" alt="List Wizard's first page on Android: Build One for Me with a magic wand, topics such as Police &amp; Fire and Trains, From What You've Heard and Explore the Map."></figure>
+            <figure class="phone"><img src="img/android-wizard-what.webp" width="780" height="1751" loading="lazy" alt="List Wizard on Android asking What Do You Want to Hear?, with Police, Fire and Ambulance chosen, and Roads &amp; Buses, Aircraft, Trains, Ham Radio and Schools to choose from."></figure>
           </div>
-          <ul class="packs only-android" aria-label="Channel packs">
-            <li>Marine VHF</li><li>Aircraft Common</li><li>FRS/GMRS</li><li>MURS</li><li>Business Itinerant</li><li>Interoperability</li><li>Ham repeaters</li>
-          </ul>
         </article>
         <article class="ch ch-listen">
           <div>
@@ -719,7 +724,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
             <li>Lock Screen</li><li>Live Activity</li><li>AirPods</li><li>CarPlay</li><li>Mac</li><li>Noise reduction</li><li>Equalizer</li>
           </ul>
           <ul class="chips only-android" aria-label="Where you can listen">
-            <li>Lock screen</li><li>Media notification</li><li>Bluetooth earbuds</li><li>Android Auto</li><li>Noise reduction</li><li>Equalizer</li>
+            <li>Lock screen</li><li>Media notification</li><li>Bluetooth earbuds</li><li>Noise reduction</li><li>Equalizer</li>
           </ul>
         </article>
         <article class="ch">
@@ -750,11 +755,11 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     </div>
   </section>
 
-  <section class="packs-sec only-ios">
+  <section class="packs-sec">
     <div class="wrap">
       <div>
         <h2 class="display reveal">Ready-made lists, too.</h2>
-        <p class="body reveal" style="--d:1">Add a whole <a href="sds200-favorites.html?ios#packs">channel pack</a> in one go, or the ham repeaters near you. And back up your favorites and settings over the scanner's FTP server, ready to put back.</p>
+        <p class="body reveal" style="--d:1">Add a whole <a href="sds200-favorites.html?ios#packs" data-android="sds200-favorites.html?android#packs">channel pack</a> in one go, or the ham repeaters near you. And back up your favorites and settings over the scanner's FTP server, ready to put back.</p>
       </div>
       <ul class="packs reveal" style="--d:2" aria-label="Channel packs">
         <li>Marine VHF</li><li>Aircraft Common</li><li>FRS/GMRS</li><li>MURS</li><li>Business Itinerant</li><li>Interoperability</li><li>Ham repeaters</li>
@@ -870,7 +875,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
           <p class="nos reveal" style="--d:2">No subscription. No ads. No tracking.</p>
           <div class="ctas reveal" style="--d:3">
             <a class="store-badge only-ios" href="https://apps.apple.com/app/radscan/id6833056812" data-store="ios"><img src="img/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>
-            <span class="btn btn-dark only-android" data-store="android"><img class="glyph" src="img/icon-128.png" alt="">Coming soon to Google Play</span>
+            <a class="store-badge play only-android" href="https://play.google.com/store/apps/details?id=net.enetworx.radscan" data-store="android"><img src="img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
           </div>
         </div>
         <aside class="virtual reveal" style="--d:2">
@@ -914,7 +919,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   <div class="wrap">
     <div>
       <a class="brand" href="./"><img src="img/icon-128.png" alt="" width="32" height="32">RadScan</a>
-      <p class="legal">RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom. Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works with. <span class="only-ios">Apple, the Apple logo, iPhone, iPad, Mac, macOS, AirPods, CarPlay and App Store are trademarks of Apple Inc.</span><span class="only-android">Google Play, Android and Android Auto are trademarks of Google LLC.</span></p>
+      <p class="legal">RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom. Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works with. <span class="only-ios">Apple, the Apple logo, iPhone, iPad, Mac, macOS, AirPods, CarPlay and App Store are trademarks of Apple Inc.</span><span class="only-android">Android, Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
     </div>
     <nav aria-label="Footer">
       <a href="support.html" data-android="support-android.html">Support</a>

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RadScan for Android Support</title>
 <link rel="stylesheet" href="style.css">
-<meta name="description" content="Help with RadScan for Android and the Uniden SDS200: finding the scanner on your network, audio, the map and FTP, the waterfall, and the 5-day evaluation.">
+<meta name="description" content="Help with RadScan for Android, for the Uniden SDS200 and the Icom IC-705 and IC-9700: the Connection Test, finding your radio, audio, the map and FTP, the waterfall, and the 5-day evaluation.">
 <link rel="canonical" href="https://radscan.enetworx.net/support-android.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RadScan for Android Support">
-<meta property="og:description" content="Help with RadScan for Android and the Uniden SDS200: finding the scanner on your network, audio, the map and FTP, the waterfall, and the 5-day evaluation.">
+<meta property="og:description" content="Help with RadScan for Android, for the Uniden SDS200 and the Icom IC-705 and IC-9700: the Connection Test, finding your radio, audio, the map and FTP, the waterfall, and the 5-day evaluation.">
 <meta property="og:url" content="https://radscan.enetworx.net/support-android.html">
 <meta property="og:image" content="https://radscan.enetworx.net/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,18 +18,32 @@
 <body>
 <main>
 <h1>RadScan for Android Support</h1>
-<p class="muted">Remote control and live audio for the Uniden SDS200, on Android phones and tablets.</p>
+<p class="muted">Remote control and live audio for the Uniden SDS200 and the Icom IC-705 and IC-9700, on Android phones
+and tablets.</p>
 
-<p>Questions, problems or ideas: <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>. Say which phone or
+<h2>Start in the App: Two Steps to a Fix</h2>
+<p>RadScan has its own support tools. They get to the cause much faster than a description alone.</p>
+<ol>
+<li><strong>Run the Connection Test</strong> (<strong>Test Connection</strong> on the Listen card, or Settings › Help ›
+Support › Connection Test). It says whether another device has the scanner's audio, or whether your network is keeping
+it from reaching you.</li>
+<li><strong>Write to us with Contact Support</strong>, under Settings › Help. Tell us what's going wrong, and choose
+what goes with your email. Each of these is a switch: <strong>App and device</strong>, <strong>Scanner</strong>,
+<strong>Last connection test</strong> and <strong>Connection log</strong>. <strong>Preview What's Sent</strong> shows
+exactly what's in it, and <strong>Write Email</strong> opens your email app. Nothing leaves your device until you send
+the email yourself, and it goes only to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>. No email app on
+your device? RadScan lets you share the report instead, or copy the address.</li>
+</ol>
+<p>You can also write to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a> directly. Say which phone or
 tablet, its Android version, and your scanner's firmware (RadScan shows it at the bottom of Settings while
-connected).</p>
-<p>The app's own Help (Settings › Help) covers every screen in more detail.</p>
+connected). The app's own Help (Settings › Help) covers every screen in more detail.</p>
 
 <h2>What You Need</h2>
 <ul>
-<li>A Uniden SDS200 connected to your network (Ethernet), and your phone or tablet on the same network.</li>
+<li>A Uniden SDS200 connected to your network (Ethernet), or an Icom IC-705 (Wi-Fi) or IC-9700 (Ethernet), and your
+phone or tablet on the same network.</li>
 <li>Android 10 or later.</li>
-<li>For the waterfall: Uniden's Waterfall upgrade on the scanner.</li>
+<li>For the SDS200's waterfall: Uniden's Waterfall upgrade on the scanner.</li>
 </ul>
 
 <h2>RadScan Can't Find My Scanner</h2>
@@ -42,11 +56,31 @@ Permissions.</li>
 <p>The whole checklist, from guest networks to VPNs: <a href="sds200-network.html?android">Connecting Your SDS200 to
 Your Network</a>.</p>
 
-<h2>The Map, FTP and CHIRP Files</h2>
-<p>The map needs the scanner's FTP server: it's where RadScan reads where your sites and departments are. It shows
-what's in your favorites lists. No lists yet? RadScan can have the scanner make one: see <a
+<h2>Build Favorites Lists on the SDS200</h2>
+<p>RadScan List Wizard, at the top of Favorites, builds them for you: choose what you want to hear and where. The steps, with
+pictures, and what to check when something's not right: <a href="sds200-list-wizard.html?android">Build Favorites Lists with List Wizard</a>.</p>
+
+<h2>The SDS200's Map, FTP and CHIRP Files</h2>
+<p>On an SDS200, the map needs the scanner's FTP server: it's where RadScan reads where your sites and departments are.
+RadScan can set it up for you. The map shows what's in your favorites lists. No lists yet? RadScan can have the scanner make one: see <a
 href="sds200-full-database.html?android">Starting with No Favorites Lists</a>. Ham repeaters come in from CHIRP files, such as RepeaterBook's. <a href="sds200-map.html?android">The Map, FTP and
 CHIRP Files</a> guide has the steps for both.</p>
+
+<h2 id="icom">Connect an Icom Radio</h2>
+<ul>
+<li>RadScan works with the Icom IC-705 and IC-9700. In the radio's network settings, turn on network control and set a
+network user and password.</li>
+<li>In RadScan: Settings › Scanners › Add Scanner, and Search This Network on the Icom card. Tap your radio, enter that
+network user and password, and Connect to This Radio. Or use Add by IP Address, which is in the radio's network
+settings.</li>
+<li>RadScan offers what your radio itself can do: its bands and modes, its spectrum scope and its settings. So features differ
+from radio to radio.</li>
+<li>Only one app can use the radio over the network at a time. If it's busy, close the other one first.</li>
+<li>RadScan only listens: it never makes the radio transmit. When you're done, it leaves the radio the way it found it.
+Radio Settings › Put Back as Found does it right away.</li>
+<li>Nothing heard? Lower the squelch, check that RF gain is up (Radio Settings), and look at the channels it scans
+under the star.</li>
+</ul>
 
 <h2>No Audio? The Scanner Plays to One Listener at a Time</h2>
 <p>The SDS200's audio server has room for exactly one listener. That's built into the scanner, not RadScan: a second
@@ -77,14 +111,16 @@ upgrade, entered on the scanner itself. RadScan has nothing to sell for it. You 
 Virtual Scanner.</p>
 
 <h2>Evaluate and Buy RadScan</h2>
-<p>Every feature works with your own scanner for 5 days, at no charge. After that, connecting to your scanner needs
+<p>Every feature works with your own radio for 5 days, at no charge. After that, connecting to your radio needs
 RadScan bought once: no subscription.
-The Virtual Scanner is always free. Bought it before, or on another device with the same Google account? Settings ›
+The virtual radios are always free. Bought it before, or on another device with the same Google account? Settings ›
 RadScan › Restore Purchase.</p>
 
-<h2>Try It Without a Scanner</h2>
-<p>The Virtual Scanner is an SDS200 simulated inside RadScan, with fictional channels and live audio. Start it from the
-first screen or from Settings › Scanners.</p>
+<h2>Try It Without a Radio</h2>
+<p>The Virtual Scanner is an SDS200 simulated inside RadScan, with fictional channels and live audio. The Virtual Icom
+Radio is an IC-705 simulated the same way. Start the Virtual Scanner from the first screen or from Settings ›
+Scanners, and the Virtual Icom Radio from the first screen (Try the Virtual Icom Radio) or from Settings › Scanners ›
+Add Scanner.</p>
 
 <footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom. Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works with. <a href="privacy-android.html">Privacy Policy</a> <a href="./?android">RadScan for Android</a></footer>
 </main>

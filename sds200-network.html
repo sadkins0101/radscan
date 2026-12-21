@@ -90,11 +90,10 @@ or connect: tap Allow. Earlier versions of Android don't ask. If you said no, al
 Apps › RadScan › Permissions</strong>. When a search comes up empty, <strong>Open RadScan Settings</strong> takes you
 there.</p>
 </div>
-<p>Next, RadScan offers to set up the scanner's FTP server. It's recommended: the map <span class="only-ios">and <a href="sds200-list-wizard.html">List
-Wizard</a> need</span><span class="only-android">needs</span> it, and RadScan works best with it. <span class="only-ios">Tap
-<strong>Set It Up for Me</strong> and RadScan does it in about a minute (<a href="sds200-map.html?ios#ftp">more about
-it</a>).</span><span class="only-android"><a href="sds200-map.html?android#ftp">Here's how</a>.</span> Or choose Not Now and come
-back to it later.</p>
+<p>Next, RadScan offers to set up the scanner's FTP server. It's recommended: the map and <a href="sds200-list-wizard.html?ios" data-android="sds200-list-wizard.html?android">List
+Wizard</a> need it, and RadScan works best with it. Tap <strong>Set It Up for Me</strong> and RadScan does it in about a
+minute (<a href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">more about it</a>). Or choose Not Now
+and come back to it later.</p>
 
 <h2 id="address">When the Scanner's Address Changes</h2>
 <p>Your router lends the scanner its address, and now and then (after a power cut, say) it hands out a different one.
@@ -162,7 +161,7 @@ scanner's audio port can leave it silent until it restarts.</p>
 packet. The search sends to every address on your device's own subnet.</td></tr>
 <tr><td><strong>Audio</strong></td><td>RTSP on TCP port 554 to start and stop it. The audio itself comes back as RTP
 over UDP (G.711 µ-law, 8 kHz mono) to a port your device names when it asks.</td></tr>
-<tr><td><strong>FTP</strong> (recommended, for the map, <span class="only-ios">List Wizard, </span>switched-off lists, backups and big changes)</td><td>TCP port 21 unless you change
+<tr><td><strong>FTP</strong> (recommended, for the map, List Wizard, switched-off lists, backups and big changes)</td><td>TCP port 21 unless you change
 it, with passive-mode data connections.</td></tr>
 <tr><td><strong>RadScan to RadScan</strong> (who's listening, taking over)</td><td>Bonjour, service
 <code>_radscan._tcp</code>.</td></tr>
@@ -174,8 +173,10 @@ and the router in between has no idea where that port lives.</p>
 <nav class="more-guides" aria-labelledby="more-guides">
 <h2 id="more-guides">More Guides</h2>
 <ul>
-<li class="only-ios"><a href="sds200-list-wizard.html"><strong>Build Favorites Lists with List
+<li><a href="sds200-list-wizard.html?ios" data-android="sds200-list-wizard.html?android"><strong>Build Favorites Lists with List
 Wizard</strong><span>Choose what you want to hear and where, and List Wizard builds the list for you.</span></a></li>
+<li><a href="sds200-heard-list.html?ios" data-android="sds200-heard-list.html?android"><strong>Build a List from What You've
+Heard</strong><span>Save every call your scanner stops on, then make a list of only what's really busy.</span></a></li>
 <li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No
 Favorites Lists</strong><span>A scanner on its full database, and a first list of what's near it.</span></a></li>
 <li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles
@@ -186,6 +187,8 @@ Range</strong><span>How the scanner decides what's near enough to scan.</span></
 Files</strong><span>The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span></a></li>
 <li class="only-ios"><a href="sds200-iphone.html"><strong>Listen to Your SDS200 on iPhone, iPad or
 Mac</strong><span>What you need, getting it going, and everything you can do from your phone.</span></a></li>
+<li class="only-android"><a href="sds200-android.html"><strong>Listen to Your SDS200 on
+Android</strong><span>What you need, getting it going, and everything you can do from your phone.</span></a></li>
 </ul>
 </nav>
 

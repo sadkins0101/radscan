@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build Favorites Lists with List Wizard: RadScan with the SDS200</title>
-<meta name="description" content="Build Uniden SDS200 favorites lists on your iPhone, iPad or Mac. Choose what you want to hear and where, and List Wizard picks the channels and towers from the scanner's own nationwide database, then saves a finished list to the scanner.">
+<meta name="description" content="Build Uniden SDS200 favorites lists on your iPhone, iPad, Mac or Android phone or tablet. Choose what you want to hear and where, and List Wizard picks the channels and towers from the scanner's own nationwide database, then saves a finished list to the scanner.">
 <link rel="stylesheet" href="style.css">
 <meta name="apple-itunes-app" content="app-id=6833056812">
 <link rel="canonical" href="https://radscan.enetworx.net/sds200-list-wizard.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Build Favorites Lists with List Wizard: RadScan with the SDS200">
-<meta property="og:description" content="Build Uniden SDS200 favorites lists on your iPhone, iPad or Mac. Choose what you want to hear and where, and List Wizard picks the channels and towers from the scanner's own nationwide database, then saves a finished list to the scanner.">
+<meta property="og:description" content="Build Uniden SDS200 favorites lists on your iPhone, iPad, Mac or Android phone or tablet. Choose what you want to hear and where, and List Wizard picks the channels and towers from the scanner's own nationwide database, then saves a finished list to the scanner.">
 <meta property="og:url" content="https://radscan.enetworx.net/sds200-list-wizard.html">
 <meta property="og:image" content="https://radscan.enetworx.net/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
+<script src="js/guide.js"></script>
 </head>
 <body>
 <main class="guide">
-<a class="home-link" href="./?ios" aria-label="RadScan home"><img src="img/icon-128.png" alt="" width="44" height="44"></a>
+<a class="home-link" href="./?ios" data-android="./?android" aria-label="RadScan home"><img src="img/icon-128.png" alt="" width="44" height="44"></a>
 <h1>Build Favorites Lists with List Wizard</h1>
 <p class="answer">Your SDS200 carries a radio database for the whole United States and Canada. List Wizard puts it to work.
 Choose what you want to hear and where, and it finds the right channels, picks the best towers, and saves a finished
 favorites list to your scanner, all from your phone. It's easy enough for your first list and powerful enough for your
 fiftieth. No computer, no cable, no typing in frequencies.</p>
+
+<div class="platform" role="group" aria-label="Which app's steps to show">
+<button type="button" data-platform-set="ios" aria-pressed="true">iPhone, iPad &amp; Mac</button>
+<button type="button" data-platform-set="android" aria-pressed="false">Android</button>
+</div>
 
 <nav class="toc" aria-label="On this page">
 <ol>
@@ -34,6 +40,7 @@ fiftieth. No computer, no cable, no typing in frequencies.</p>
 <li><a href="#topic">Start with a Topic</a></li>
 <li><a href="#map">Explore the Map</a></li>
 <li><a href="#look-up">Look It Up by Name or County</a></li>
+<li><a href="#heard">Use What You've Heard</a></li>
 <li><a href="#save">Save to Your Scanner</a></li>
 <li><a href="#change">Keep Your Lists in Shape</a></li>
 <li><a href="#help">If Something's Not Right</a></li>
@@ -57,9 +64,10 @@ your new list needs, and adds the list to a scan profile.</li>
 
 <h2 id="need">Before You Start</h2>
 <ul>
-<li><strong>RadScan 1.2.2 or later,</strong> on an iPhone, iPad or Mac.</li>
+<li><strong>RadScan 1.2.2 or later,</strong> <span class="only-ios">on an iPhone, iPad or Mac.</span><span
+class="only-android">on an Android phone or tablet (Android 10 or later).</span></li>
 <li><strong>Your SDS200, connected in RadScan.</strong> Not there yet? Start with <a
-href="sds200-network.html?ios">Connecting Your SDS200 to Your Network</a>.</li>
+href="sds200-network.html?ios" data-android="sds200-network.html?android">Connecting Your SDS200 to Your Network</a>.</li>
 </ul>
 <p>All of List Wizard is included in the 5-day evaluation. No scanner handy? Try it on the Virtual Scanner, which is always
 free. Its channels and its county are made up, and it's what you see in most of the pictures here.</p>
@@ -68,7 +76,8 @@ free. Its channels and its county are made up, and it's what you see in most of 
 <p>List Wizard reads the scanner's database, and saves your lists, through the scanner's own FTP service. That service needs a
 user name and password, and RadScan can set them up for you. You only do this once.</p>
 <ol>
-<li>On the Scanner tab, tap the star (☆) to open <strong>Favorites</strong>.</li>
+<li>On the Scanner tab, tap the star (☆) to open <strong>Favorites</strong>.<span class="only-android"> On a tablet,
+it's the star at the top of the Scan screen, or the arrow on its Lists card.</span></li>
 <li>Tap <strong>RadScan List Wizard</strong>, at the top.</li>
 <li>Tap <strong>Get Started</strong>.</li>
 <li>On the One-Time Setup page, tap <strong>Set It Up for Me</strong>. RadScan says what it's about to do: tap
@@ -77,14 +86,17 @@ user name and password, and RadScan can set them up for you. You only do this on
 for part of it.</li>
 </ol>
 <div class="shots">
-<figure class="shot"><img src="img/wizard-favorites.webp" width="780" height="1696" loading="lazy" alt="Favorites in
+<figure class="shot only-ios"><img src="img/wizard-favorites.webp" width="780" height="1696" loading="lazy" alt="Favorites in
 RadScan, with the RadScan List Wizard card at the top, above the scan profiles."><figcaption>List Wizard is at the top of
 Favorites.</figcaption></figure>
-<figure class="shot"><img src="img/wizard-setup.webp" width="780" height="1696" loading="lazy" alt="Set Up Scanner FTP:
+<figure class="shot only-android"><img src="img/android-wizard-favorites.webp" width="780" height="1751" loading="lazy" alt="Favorites in RadScan for Android, with the RadScan List Wizard card at the top, above the scan profiles."><figcaption>List Wizard is at the top of
+Favorites.</figcaption></figure>
+<figure class="shot only-ios"><img src="img/wizard-setup.webp" width="780" height="1696" loading="lazy" alt="Set Up Scanner FTP:
 what RadScan is about to do, with the Set It Up button."><figcaption>RadScan says what it will do first.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-setup.webp" width="780" height="1751" loading="lazy" alt="Set Up Scanner FTP on Android: what RadScan is about to do, with the Set It Up button."><figcaption>RadScan says what it will do first.</figcaption></figure>
 </div>
 <p>No One-Time Setup page? Then your scanner is set up already, and you go straight on to your first list. If you'd
-rather set the passwords yourself, tap <strong>I'll Do It Myself</strong>: <a href="sds200-map.html?ios#ftp">the map
+rather set the passwords yourself, tap <strong>I'll Do It Myself</strong>: <a href="sds200-map.html?ios#ftp" data-android="sds200-map.html?android#ftp">the map
 guide</a> has the steps.</p>
 
 <h2 id="build">Build Your First List</h2>
@@ -96,19 +108,22 @@ guide</a> has the steps.</p>
 <li>Choose where you want to listen:
 <ul>
 <li><strong>At the Scanner:</strong> around where your scanner is set. Best for listening at home.</li>
-<li><strong>Where I Am:</strong> around where you are now. iOS asks to let RadScan use your location.</li>
+<li><strong>Where I Am:</strong> around where you are now. <span class="only-ios">iOS asks to let RadScan use your
+location.</span><span class="only-android">Android asks to let RadScan use your approximate location.</span></li>
 <li><strong>ZIP or City:</strong> type any ZIP code or city. Handy for a trip.</li>
 </ul></li>
 <li>Drag the slider to set how far to look, from 5 to 50 miles. 15 is a good place to start.</li>
 <li>Tap <strong>Next</strong>.</li>
 </ol>
 <div class="shots">
-<figure class="shot"><img src="img/wizard-ways.webp" width="780" height="1696" loading="lazy" alt="New Favorites List:
-Build One for Me, four topics (Police &amp; Fire, Trains, Airport, Weather), Explore the Map and Look It
-Up."><figcaption>Tap Build One for Me.</figcaption></figure>
-<figure class="shot"><img src="img/wizard-where.webp" width="780" height="1696" loading="lazy" alt="Where?, with ZIP or
+<figure class="shot only-ios"><img src="img/wizard-ways.webp" width="780" height="1696" loading="lazy" alt="New Favorites List:
+Build One for Me, four topics (Police &amp; Fire, Trains, Airport, Weather), From What You've Heard and Explore the
+Map."><figcaption>Tap Build One for Me.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-ways.webp" width="780" height="1751" loading="lazy" alt="New Favorites List on Android: Build One for Me, four topics (Police &amp; Fire, Trains, Airport, Weather), From What You've Heard and Explore the Map."><figcaption>Tap Build One for Me.</figcaption></figure>
+<figure class="shot only-ios"><img src="img/wizard-where.webp" width="780" height="1696" loading="lazy" alt="Where?, with ZIP or
 City chosen, a city typed, and the area around it circled on a map."><figcaption>Where, and how far around
 it.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-where.webp" width="780" height="1751" loading="lazy" alt="Where? on the Virtual Scanner: Demo County, a made-up place, circled on a map, within 15 miles."><figcaption>The Virtual Scanner skips the choice: it's in Demo County, a made-up place.</figcaption></figure>
 </div>
 <div class="tip" data-label="The First Time Takes Longer">
 <p>RadScan now reads your part of the country from the scanner's database, which takes a few minutes. The scanner keeps
@@ -137,11 +152,15 @@ the bottom.</li>
 one to choose your own.</li>
 </ul>
 <div class="shots">
-<figure class="shot"><img src="img/wizard-what.webp" width="780" height="1696" loading="lazy" alt="What Do You Want to
+<figure class="shot only-ios"><img src="img/wizard-what.webp" width="780" height="1696" loading="lazy" alt="What Do You Want to
 Hear?, with tiles for each kind of channel and how many are in range."><figcaption>What you want to
 hear.</figcaption></figure>
-<figure class="shot"><img src="img/wizard-list.webp" width="780" height="1696" loading="lazy" alt="The finished list,
+<figure class="shot only-android"><img src="img/android-wizard-what.webp" width="780" height="1751" loading="lazy" alt="What Do You Want to Hear? on Android, with Police, Fire and Ambulance chosen, and how many channels each kind has."><figcaption>What you want to
+hear.</figcaption></figure>
+<figure class="shot only-ios"><img src="img/wizard-list.webp" width="780" height="1696" loading="lazy" alt="The finished list,
 by kind, each agency with a switch, and Save to Scanner at the bottom."><figcaption>Your list, ready to
+save.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-list.webp" width="780" height="1751" loading="lazy" alt="The finished list on Android, Police &amp; Fire: each agency with a switch, and Save to Scanner at the bottom."><figcaption>Your list, ready to
 save.</figcaption></figure>
 </div>
 <p>When it looks right, go on to <a href="#save">Save to Your Scanner</a>.</p>
@@ -164,11 +183,14 @@ switched off: switch it on in Favorites when you want the forecast.</p>
 <li>Tap <strong>See My List</strong>, look it over, then <a href="#save">save it</a>.</li>
 </ol>
 <div class="shots">
-<figure class="shot"><img src="img/wizard-map.webp" width="780" height="1696" loading="lazy" alt="List Wizard's map, with
+<figure class="shot only-ios"><img src="img/wizard-map.webp" width="780" height="1696" loading="lazy" alt="List Wizard's map, with
 pins for the police, fire, schools and other agencies around the scanner."><figcaption>The pins are the agencies around
 you.</figcaption></figure>
-<figure class="shot"><img src="img/wizard-pin.webp" width="780" height="1696" loading="lazy" alt="A pin opened: the
+<figure class="shot only-android"><img src="img/android-wizard-map.webp" width="780" height="1751" loading="lazy" alt="List Wizard's map on Android, with pins for the police, fire, schools and other agencies around the scanner."><figcaption>The pins are the agencies around
+you.</figcaption></figure>
+<figure class="shot only-ios"><img src="img/wizard-pin.webp" width="780" height="1696" loading="lazy" alt="A pin opened: the
 agencies there, each with a switch, with Add All and Done."><figcaption>Switch on the ones you want.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-pin.webp" width="780" height="1751" loading="lazy" alt="A pin opened on Android: 5 Agencies Here, two of them switched on, with Add All and Done."><figcaption>Switch on the ones you want.</figcaption></figure>
 </div>
 
 <h2 id="look-up">Look It Up by Name or County</h2>
@@ -178,25 +200,36 @@ agencies there, each with a switch, with Add All and Done."><figcaption>Switch o
 <li>Type a name in the search box, or tap a state, then a county, to see everything listed there.</li>
 <li>Switch on what you want, then tap <strong>See My List</strong>.</li>
 </ol>
-<figure class="shot" style="--w: 290px"><img src="img/wizard-look-up.webp" width="780" height="1696" loading="lazy"
+<figure class="shot only-ios" style="--w: 290px"><img src="img/wizard-look-up.webp" width="780" height="1696" loading="lazy"
 alt="Look It Up, with a search for fire and the matching agencies, one of them switched on."><figcaption>Searching by
 name.</figcaption></figure>
+<figure class="shot only-android" style="--w: 290px"><img src="img/android-wizard-look-up.webp" width="780" height="1751" loading="lazy" alt="Look It Up on Android, with a search for fire and the matching agencies, Demo County Fire switched on."><figcaption>Searching by
+name.</figcaption></figure>
+
+<h2 id="heard">Use What You've Heard</h2>
+<p>Let your scanner do the choosing. RadScan can save every call it stops on, and <strong>From What You've Heard</strong> builds a
+list of only the channels that were really busy. All it needs is a day or so of saved activity.</p>
+<p><a href="sds200-heard-list.html?ios" data-android="sds200-heard-list.html?android">Build a List from What You've Heard</a> has the steps.</p>
 
 <h2 id="save">Save to Your Scanner</h2>
 <ol>
 <li>On your list, tap <strong>Save to Scanner</strong>.</li>
 <li>Keep the name RadScan suggests, or type your own.</li>
-<li>Under <strong>Scan Profile</strong>, choose a <a href="sds200-favorites.html?ios#profiles">scan profile</a> to add it
+<li>Under <strong>Scan Profile</strong>, choose a <a href="sds200-favorites.html?ios#profiles" data-android="sds200-favorites.html?android#profiles">scan profile</a> to add it
 to, or None.</li>
 <li>Tap <strong>Save to Scanner</strong>.</li>
 <li>Keep RadScan open until it says your list <strong>Is on Your Scanner</strong>.</li>
 </ol>
 <div class="shots">
-<figure class="shot"><img src="img/wizard-save.webp" width="780" height="1696" loading="lazy" alt="Save to Your Scanner:
+<figure class="shot only-ios"><img src="img/wizard-save.webp" width="780" height="1696" loading="lazy" alt="Save to Your Scanner:
 the list's name, the scan profile it joins, and what's about to happen."><figcaption>Give it a name, then
 save.</figcaption></figure>
-<figure class="shot"><img src="img/wizard-done.webp" width="780" height="1696" loading="lazy" alt="Police &amp; Fire Is
+<figure class="shot only-android"><img src="img/android-wizard-save.webp" width="780" height="1751" loading="lazy" alt="Save to Your Scanner on Android: the list's name, the Everyday scan profile, and what's about to happen."><figcaption>Give it a name, then
+save.</figcaption></figure>
+<figure class="shot only-ios"><img src="img/wizard-done.webp" width="780" height="1696" loading="lazy" alt="Police &amp; Fire Is
 on Your Scanner, with a first call from the new list on the air."><figcaption>Done, and already
+scanning.</figcaption></figure>
+<figure class="shot only-android"><img src="img/android-wizard-done.webp" width="780" height="1751" loading="lazy" alt="Police &amp; Fire Is on Your Scanner: it's in the Everyday profile and being scanned now, with Make Another List."><figcaption>Done, and already
 scanning.</figcaption></figure>
 </div>
 <p>List Wizard takes care of the details:</p>
@@ -214,7 +247,7 @@ it's saved.</li>
 the airport, then mix them in <strong>scan profiles</strong>, such as Everyday and Weekend. One tap changes everything your
 scanner is scanning.</p>
 <p>When a list is saved, tap <strong>Make Another List</strong> to go again. <a
-href="sds200-favorites.html?ios#profiles">How scan profiles work</a> is in the favorites guide.</p>
+href="sds200-favorites.html?ios#profiles" data-android="sds200-favorites.html?android#profiles">How scan profiles work</a> is in the favorites guide.</p>
 
 <h2 id="change">Keep Your Lists in Shape</h2>
 <p>Your lists are yours to manage from your phone, long after they're built.</p>
@@ -233,7 +266,7 @@ href="sds200-favorites.html?ios#profiles">How scan profiles work</a> is in the f
 Talkgroup…</strong> on a trunked system).</li>
 <li><strong>Silence one for now:</strong> touch and hold it, then tap <strong>Avoid Until Restart</strong>.</li>
 </ul>
-<p>There's more in <a href="sds200-favorites.html?ios">Favorites, Scan Profiles and Channel Packs</a>.</p>
+<p>There's more in <a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android">Favorites, Scan Profiles and Channel Packs</a>.</p>
 
 <h2 id="help">If Something's Not Right</h2>
 <table>
@@ -249,36 +282,40 @@ reads the right one off the scanner.</td></tr>
 <tr><td>Needs Uniden's DMR or NXDN upgrade</td><td>Those channels only play on a scanner that has that upgrade. RadScan
 checks when it saves, and leaves them out if yours doesn't have it.</td></tr>
 <tr><td>The new list is quiet</td><td>Some channels are just quiet. If it stays that way, check that the list is switched
-on in Favorites, and that <a href="sds200-location.html?ios">the scanner's location</a> is right.</td></tr>
+on in Favorites, and that <a href="sds200-location.html?ios" data-android="sds200-location.html?android">the scanner's location</a> is right.</td></tr>
 </tbody>
 </table>
 <p>Still stuck? Write to <a href="mailto:radscan@enetworx.net">radscan@enetworx.net</a>, or see the <a
-href="support.html">support page</a>.</p>
+href="support.html" data-android="support-android.html">support page</a>.</p>
 
 <nav class="more-guides" aria-labelledby="more-guides">
 <h2 id="more-guides">More Guides</h2>
 <ul>
-<li><a href="sds200-network.html?ios"><strong>Connecting Your SDS200 to Your Network</strong><span>Getting the scanner and
+<li><a href="sds200-heard-list.html?ios" data-android="sds200-heard-list.html?android"><strong>Build a List from What You've
+Heard</strong><span>Save every call your scanner stops on, then make a list of only what's really busy.</span></a></li>
+<li><a href="sds200-network.html?ios" data-android="sds200-network.html?android"><strong>Connecting Your SDS200 to Your Network</strong><span>Getting the scanner and
 your device talking, and keeping it that way.</span></a></li>
-<li><a href="sds200-full-database.html?ios"><strong>Starting with No Favorites Lists</strong><span>A scanner on its full
+<li><a href="sds200-full-database.html?ios" data-android="sds200-full-database.html?android"><strong>Starting with No Favorites Lists</strong><span>A scanner on its full
 database, and a first list of what's near it.</span></a></li>
-<li><a href="sds200-favorites.html?ios"><strong>Favorites, Scan Profiles and Channel Packs</strong><span>What to scan,
+<li><a href="sds200-favorites.html?ios" data-android="sds200-favorites.html?android"><strong>Favorites, Scan Profiles and Channel Packs</strong><span>What to scan,
 switched from one screen.</span></a></li>
-<li><a href="sds200-location.html?ios"><strong>Your Scanner's Location and Range</strong><span>How the scanner decides
+<li><a href="sds200-location.html?ios" data-android="sds200-location.html?android"><strong>Your Scanner's Location and Range</strong><span>How the scanner decides
 what's near enough to scan.</span></a></li>
-<li><a href="sds200-map.html?ios"><strong>The Map, FTP and CHIRP Files</strong><span>The scanner's FTP server for the map,
+<li><a href="sds200-map.html?ios" data-android="sds200-map.html?android"><strong>The Map, FTP and CHIRP Files</strong><span>The scanner's FTP server for the map,
 and ham repeaters from RepeaterBook.</span></a></li>
-<li><a href="sds200-iphone.html"><strong>Listen to Your SDS200 on iPhone, iPad or Mac</strong><span>What you need, getting
+<li class="only-ios"><a href="sds200-iphone.html"><strong>Listen to Your SDS200 on iPhone, iPad or Mac</strong><span>What you need, getting
 it going, and everything you can do from your phone.</span></a></li>
+<li class="only-android"><a href="sds200-android.html"><strong>Listen to Your SDS200 on
+Android</strong><span>What you need, getting it going, and everything you can do from your phone.</span></a></li>
 </ul>
 </nav>
 
 <footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
 Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
 with.
-<a href="./?ios">RadScan</a>
-<a href="support.html">Support</a>
-<a href="privacy.html">Privacy Policy</a></footer>
+<a href="./?ios" data-android="./?android">RadScan</a>
+<a href="support.html" data-android="support-android.html">Support</a>
+<a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
 </main>
 </body>
 </html>

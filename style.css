@@ -111,6 +111,8 @@ footer a:hover { color: var(--text); }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 20px 0 8px; }
 .get .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .get .store-badge img { height: 54px; width: auto; }
+/* Google's badge carries its clear space inside the file: 81px tall shows a 54px badge, as tall as the App Store's. */
+.get .store-badge.play img { height: 81px; margin: -13px; }
 .get .soon { color: var(--muted); font-size: 15px; }
 /* Two screenshots side by side, one under the other on a narrow screen. */
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 600px;
