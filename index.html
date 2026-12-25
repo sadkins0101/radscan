@@ -632,7 +632,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
           </a>
           <a class="menu-item" href="sds200-map.html?ios" data-android="sds200-map.html?android">
             <strong>The Map, FTP and CHIRP Files</strong>
-            <span class="menu-desc">The scanner's FTP server for the map, and ham repeaters from RepeaterBook.</span>
+            <span class="menu-desc">The scanner's FTP server for the map, and ham repeaters from CHIRP files.</span>
           </a>
           <a class="menu-item" href="sds200-tailscale.html?ios" data-android="sds200-tailscale.html?android">
             <strong>Advanced: Away from Home with Tailscale</strong>
@@ -760,7 +760,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
             <li>Lock Screen</li><li>Live Activity</li><li>AirPods</li><li>CarPlay</li><li>Mac</li><li>Noise reduction</li><li>Equalizer</li>
           </ul>
           <ul class="chips only-android" aria-label="Where you can listen">
-            <li>Lock screen</li><li>Media notification</li><li>Bluetooth earbuds</li><li>Noise reduction</li><li>Equalizer</li>
+            <li>Lock screen</li><li>Media notification</li><li>Bluetooth earbuds</li><li>Android Auto</li><li>Noise reduction</li><li>Equalizer</li>
           </ul>
         </article>
         <article class="ch">
@@ -884,17 +884,23 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
     </div>
   </section>
 
-  <section class="car-sec only-ios" id="car">
+  <section class="car-sec" id="car">
     <div class="wrap">
       <h2 class="display h2 reveal">In the car, too.</h2>
-      <div class="car-shots">
+      <div class="car-shots only-ios">
         <figure class="car reveal"><img src="img/carplay-playing.webp" width="1600" height="961" loading="lazy" alt="RadScan's Now Playing in CarPlay: K0DEMO Demo City on the Virtual Scanner, the scanner's lights green, with Previous, Pause and Next, Hold, Avoid and Undo below, and Lists at the top."></figure>
         <figure class="car reveal" style="--d:1"><img src="img/carplay-lists.webp" width="1600" height="961" loading="lazy" alt="Favorites Lists in CarPlay: Demo Favorites and Hobby on, Weather off."></figure>
       </div>
+      <div class="car-shots only-android">
+        <figure class="car reveal"><img src="img/android-auto-playing.webp" width="1600" height="900" loading="lazy" alt="RadScan in Android Auto: Mutual Aid 1 on the Virtual Scanner, the scanner's picture green, with Pause, Previous, Next, Hold, Avoid and Undo, and Queue at the top."></figure>
+        <figure class="car reveal" style="--d:1"><img src="img/android-auto-lists.webp" width="1600" height="900" loading="lazy" alt="Android Auto's Queue in RadScan: Favorites Lists, with Demo Favorites and Hobby on and Weather off."></figure>
+      </div>
       <div class="car-cols">
         <div class="reveal">
-          <h3 class="display">CarPlay</h3>
-          <p class="body">Your scanner plays through the car's speakers. Now Playing has Hold, Avoid and Undo as well as Previous and Next, and Lists switches your SDS200's favorites lists on and off. The scanner's lights are red while it scans and green when a call is on.</p>
+          <h3 class="display only-ios">CarPlay</h3>
+          <h3 class="display only-android">Android Auto</h3>
+          <p class="body only-ios">Your scanner plays through the car's speakers. Now Playing has Hold, Avoid and Undo as well as Previous and Next, and Lists switches your SDS200's favorites lists on and off. The scanner's lights are red while it scans and green when a call is on.</p>
+          <p class="body only-android">Your scanner plays through the car's speakers, with Hold, Avoid and Undo on the car's screen. Tap Queue to switch your SDS200's favorites lists on and off. The scanner's picture glows red while it scans and green when a call is on.</p>
         </div>
         <div class="road reveal" style="--d:1">
           <h3 class="display">On the road</h3>
@@ -977,7 +983,7 @@ footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   <div class="wrap">
     <div>
       <a class="brand" href="./"><img src="img/icon-128.png" alt="" width="32" height="32">RadScan</a>
-      <p class="legal">RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom. Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works with. <span class="only-ios">Apple, the Apple logo, iPhone, iPad, Mac, macOS, AirPods, CarPlay and App Store are trademarks of Apple Inc.</span><span class="only-android">Android, Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+      <p class="legal">RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom. Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works with. <span class="only-ios">Apple, the Apple logo, iPhone, iPad, Mac, macOS, AirPods, CarPlay and App Store are trademarks of Apple Inc.</span><span class="only-android">Android, Android Auto, Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
     </div>
     <nav aria-label="Footer">
       <a href="support.html" data-android="support-android.html">Support</a>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Map, FTP and CHIRP Files: RadScan with the SDS200</title>
-<meta name="description" content="How RadScan's map finds your SDS200's sites, departments and ham repeaters: setting up the scanner's FTP server, and importing CHIRP files from RepeaterBook.">
+<meta name="description" content="How RadScan's map finds your SDS200's sites, departments and ham repeaters: setting up the scanner's FTP server, and importing ham repeaters from CHIRP files.">
 <link rel="stylesheet" href="style.css">
 <meta name="apple-itunes-app" content="app-id=6833056812">
 <link rel="canonical" href="https://radscan.enetworx.net/sds200-map.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Map, FTP and CHIRP Files: RadScan with the SDS200">
-<meta property="og:description" content="How RadScan's map finds your SDS200's sites, departments and ham repeaters: setting up the scanner's FTP server, and importing CHIRP files from RepeaterBook.">
+<meta property="og:description" content="How RadScan's map finds your SDS200's sites, departments and ham repeaters: setting up the scanner's FTP server, and importing ham repeaters from CHIRP files.">
 <meta property="og:url" content="https://radscan.enetworx.net/sds200-map.html">
 <meta property="og:image" content="https://radscan.enetworx.net/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -185,7 +185,7 @@ when there's a list.</p>
 <h3>What a CHIRP File Is</h3>
 <p><a href="https://chirpmyradio.com">CHIRP</a> is free, open-source software for programming ham radios. It saves
 channel lists as <strong>CSV files</strong>: plain text, one channel per line, with a header line naming the
-columns. RepeaterBook makes them for any area, and hams and clubs share them. RadScan reads a CHIRP CSV and adds its
+columns. Many online repeater directories can export the repeaters near you as one, and hams and clubs share them. RadScan reads a CHIRP CSV and adds its
 repeaters to your SDS200's favorites, ready to scan and placed on the map.</p>
 <p>It's for <strong>ham repeaters</strong>: channels outside the ham bands the SDS200 receives (10 m, 6 m, 2 m, 1.25
 m, 70 cm, 33 cm and 23 cm) are skipped. For marine, aircraft, FRS/GMRS, MURS and the like, use RadScan's channel
@@ -193,12 +193,10 @@ packs instead.</p>
 
 <h3>Where to Get One</h3>
 <ul>
-<li><strong>RepeaterBook</strong> (<a href="https://www.repeaterbook.com">repeaterbook.com</a>). Sign in (exports
-need a RepeaterBook account), search for repeaters by location, proximity, county or state, then choose
-<strong>CHIRP</strong> from the export menu. The file it downloads is ready for RadScan as it is.</li>
-<li><strong>CHIRP itself.</strong> Pull repeaters from RepeaterBook inside CHIRP (Radio › Query data source ›
-RepeaterBook), or open the channels already programmed into your own radio, then save them as a CSV with File ›
-Export (called Export to CSV in recent CHIRP versions).</li>
+<li><strong>An online repeater directory.</strong> Many can export the repeaters near you as a CHIRP file, and some
+need an account to export. Find the repeaters near you, then export them as a CHIRP (.csv) file.</li>
+<li><strong>CHIRP itself.</strong> CHIRP saves any radio's channels: open the channels programmed into your own radio,
+then save them as a CSV with File › Export (called Export to CSV in recent CHIRP versions).</li>
 <li><strong>Your club or a friend.</strong> Any CHIRP CSV will do. RadScan takes only the repeaters and leaves the
 rest.</li>
 </ul>
@@ -213,15 +211,15 @@ repeater sends (the squelch tone). Columns can be in any order. The rest are ign
 number, and Duplex and Offset are for transmitting, which the scanner doesn't do.</li>
 <li><strong>No latitude or longitude.</strong> A CHIRP file has no place for them, and RadScan doesn't need them.
 What puts a repeater on the map is its name: <strong>the callsign first in Name, and the town in Comment</strong>
-(or after the callsign in Name). RepeaterBook's files are already made this way.</li>
+(or after the callsign in Name).</li>
 </ul>
 <p>A file made by hand needs no more than this (the first line is the header):</p>
 <pre><code>Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
 1,K0DEMO,146.940000,-,0.600000,TSQL,100.0,100.0,023,NN,FM,5.00,,Demoville
 2,W0DEMO,444.125000,+,5.000000,TSQL,131.8,131.8,023,NN,FM,5.00,,Lake Demo</code></pre>
 <p>RadScan names those channels "K0DEMO Demoville" and "W0DEMO Lake Demo", and puts them on the map at those towns.
-(These callsigns and towns are made up; a real file has the repeater's own.) RepeaterBook puts the frequency after
-the callsign in Name, as in "K0DEMO 146.940000", and RadScan drops it. A channel name can be up to 64
+(These callsigns and towns are made up; a real file has the repeater's own.) If a file puts the frequency after the
+callsign in Name, as in "K0DEMO 146.940000", RadScan drops it. A channel name can be up to 64
 characters.</p>
 
 <table>
@@ -266,8 +264,7 @@ way).</li>
 to be somewhere that picker can see.</p>
 <div class="plat only-ios" data-label="iPhone, iPad &amp; Mac">
 <ul>
-<li><strong>Download it on the iPhone or iPad.</strong> Export from RepeaterBook in Safari, and the file goes to your
-Downloads folder (in the Files app, iCloud Drive › Downloads or On My iPhone › Downloads). In RadScan's picker, it's
+<li><strong>Download it on the iPhone or iPad.</strong> A file you download in Safari goes to your Downloads folder (in the Files app, iCloud Drive › Downloads or On My iPhone › Downloads). In RadScan's picker, it's
 under Recents or Browse.</li>
 <li><strong>From a Mac or PC, through iCloud Drive.</strong> Put the file in iCloud Drive (in the Finder on a Mac, or at
 icloud.com or with iCloud for Windows). A moment later it's in the picker under Browse › iCloud Drive.</li>
@@ -282,8 +279,8 @@ it.</li>
 </div>
 <div class="plat only-android" data-label="Android">
 <ul>
-<li><strong>Download it on the phone or tablet.</strong> Export from RepeaterBook in Chrome or another browser, and the
-file goes to Downloads. In RadScan's picker, it's under Recent or Downloads.</li>
+<li><strong>Download it on the phone or tablet.</strong> A file you download in Chrome or another browser goes to
+Downloads. In RadScan's picker, it's under Recent or Downloads.</li>
 <li><strong>From a computer, through Google Drive.</strong> Upload the file at drive.google.com. In the picker, open
 the menu (☰) and choose Drive.</li>
 <li><strong>By USB cable.</strong> Connect the device to a computer, choose File transfer on the device, and copy the
@@ -350,7 +347,7 @@ supported.</span></a></li>
 
 <footer>RadScan is an independent app. It isn't made by, affiliated with, endorsed by or supported by Uniden or Icom.
 Uniden, SDS200, Icom, IC-705 and IC-9700 are trademarks of their owners, named only to say which radios RadScan works
-with. CHIRP and RepeaterBook are independent projects, named only to say where repeater files come from.
+with. CHIRP is an independent project, named only to say where repeater files come from.
 <a href="./?ios" data-android="./?android">RadScan</a>
 <a href="support.html" data-android="support-android.html">Support</a>
 <a href="privacy.html" data-android="privacy-android.html">Privacy Policy</a></footer>
