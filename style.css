@@ -114,6 +114,60 @@ html.js .platform { display: inline-flex; }
 .shot img { display: block; width: 100%; max-width: var(--w, 420px); height: auto; border-radius: 12px;
   box-shadow: 0 0 0 1px var(--line); }
 .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+/* Tailscale guide: how the pieces connect. A box in the text column; its button opens the diagram full size in a dialog
+   (js/guide.js). Without JavaScript the box opens in place, and the diagram scrolls sideways in the column.
+   In the diagram, controls go right (solid) and audio comes back left (dashed). */
+.flow-card { margin: 24px 0 28px; border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: 6px;
+  background: color-mix(in srgb, var(--orange) 6%, transparent); }
+.flow-card > summary { display: grid; gap: 12px; padding: 18px 20px 20px; cursor: pointer; list-style: none; }
+.flow-card > summary::-webkit-details-marker { display: none; }
+.flow-card-title { margin: 0; font-size: 19px; line-height: 1.3; }
+.flow-card-line { display: block; margin-top: 2px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.flow-btn { justify-self: start; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 4px;
+  background: var(--orange); color: #08090c; font: 600 13px/1 var(--mono); }
+.flow-card > summary:hover .flow-btn { filter: brightness(1.08); }
+.flow-card[open] .flow-btn { display: none; }
+.flow-strip { display: flex; align-items: center; gap: 6px; color: var(--orange); }
+.flow-strip .i { width: 34px; height: 34px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.flow-strip .a { width: 22px; height: 18px; }
+.flow-card .flow { margin: 0; padding: 0 20px 18px; }
+.flow-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 12px; font: 500 12px/1.5 var(--mono); color: var(--muted); }
+.flow-key span { display: inline-flex; align-items: center; gap: 8px; }
+.flow-key svg { width: 28px; height: 10px; flex: none; }
+.flow-scroll { overflow-x: auto; }
+.flow-grid { display: grid; min-width: 940px; padding: 0 16px;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 16px; }
+.flow-zone { grid-row: 1 / 5; margin: 0 -16px; border: 1px solid var(--line); border-radius: 6px; }
+.flow-zone.net { border-style: dashed; border-color: var(--muted); }
+.z1 { grid-column: 1; } .z2 { grid-column: 3; } .z3 { grid-column: 5 / 10; }
+.flow-zname { grid-row: 1; padding: 12px 0; font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.flow-node { grid-row: 2; }
+.flow-node > svg { display: block; width: 44px; height: 44px; margin-bottom: 10px; padding: 9px; border: 1px solid var(--line); border-radius: 10px; color: var(--orange); }
+.flow-node strong { display: block; line-height: 1.35; }
+.flow-node span.d { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.flow-link { grid-row: 2; justify-self: center; width: 36px; height: 28px; margin-top: 8px; }
+.flow-note { grid-row: 3; margin: 14px 0 0; padding: 8px 10px; border-left: 2px solid var(--orange); border-radius: 0 4px 4px 0;
+  background: color-mix(in srgb, var(--orange) 9%, transparent); font-size: 14px; line-height: 1.45; }
+.flow .ctl, .flow-strip .ctl { stroke: var(--orange); }
+.flow .aud, .flow-strip .aud { stroke: var(--text); }
+.flow .dash, .flow-strip .dash { stroke-dasharray: 3 3; }
+.flow figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.flow-dialog { width: min(1240px, 100vw - 48px); max-width: none; max-height: calc(100dvh - 48px); padding: 0; overflow: auto;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.flow-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.flow-dialog-in { padding: 18px 24px 22px; }
+.flow-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.flow-dialog-title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3; }
+.flow-close { appearance: none; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 8px;
+  background: none; color: var(--text); font: 400 24px/1 var(--sans); cursor: pointer; }
+.flow-close:hover { border-color: var(--orange); }
+.flow-dialog .flow { margin: 0; }
+html.flow-open { overflow: hidden; }
+@media (max-width: 767px) {
+  .flow-dialog { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .flow-dialog-in { padding: 14px 16px 20px; }
+}
 .toc ol { margin: 0; padding: 16px 18px 6px 40px; border: 1px solid var(--line); border-radius: 4px; }
 .toc li { margin-bottom: 10px; }
 .toc ol:has(li:nth-child(10)) { padding-left: 52px; } /* room for two digits */
